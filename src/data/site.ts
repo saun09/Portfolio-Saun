@@ -1,7 +1,12 @@
 export const site = {
   name: 'Saundarya Subramaniam',
   shortName: 'Saundarya',
-  tagline: 'I build AI and full-stack products. I’m also a violinist.',
+  tagline: 'I build AI products that reach real users, and play the violin when I’m not.',
+  // Back of the profile card (flip it on the Home page). Written in your voice: edit freely.
+  note: [
+    'I’ve played the violin since 2010 and spent six years teaching music to children with disabilities.',
+    'Today I build AI for health, farming and supply chains.',
+  ],
   description:
     'Saundarya Subramaniam: final-year Computer Engineering student in Mumbai who builds AI and full-stack products. Projects, research, experience and contact.',
   education:

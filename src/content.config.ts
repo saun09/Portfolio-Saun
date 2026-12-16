@@ -6,6 +6,21 @@ import { factIds } from './data/facts';
 const link = z.object({ label: z.string(), url: z.string() });
 
 /**
+ * A gallery image.
+ * - `size: narrow` suits phone screens (they sit side by side); `wide` spans the row.
+ * - `more: true` puts it in the collapsed "All charts" section instead of the main gallery.
+ */
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+const figure = (image: () => any) =>
+  z.object({
+    src: image(),
+    alt: z.string(),
+    caption: z.string().optional(),
+    size: z.enum(['wide', 'narrow']).default('wide'),
+    more: z.boolean().default(false),
+  });
+
+/**
  * Optional text fields: leave them out (or set to "TODO") when unknown.
  * Layouts render a visible TODO marker in `npm run dev` and nothing in production;
  * `npm run build` lists every TODO it finds.
@@ -52,24 +67,16 @@ const projects = defineCollection({
       // Large image under the page title.
       cover: image().optional(),
       coverAlt: z.string().optional(),
-      // Screenshots / photos shown after the approach. `narrow` suits phone screens.
-      gallery: z
-        .array(
-          z.object({
-            src: image(),
-            alt: z.string(),
-            caption: z.string().optional(),
-            size: z.enum(['wide', 'narrow']).default('wide'),
-          }),
-        )
-        .default([]),
+      // Screenshots / photos shown after the approach. See `figure` below.
+      gallery: z.array(figure(image)).default([]),
       fact: z.enum(factIds).optional(),
     }),
 });
 
 const research = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/research' }),
-  schema: z.object({
+  schema: ({ image }) => z.object({
+    gallery: z.array(figure(image)).default([]),
     title: z.string(),
     shortTitle: z.string(),
     status: z.enum(['published', 'in-press', 'under-review']),

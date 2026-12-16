@@ -7,6 +7,7 @@ import Todo from '../../components/Todo.astro';
 import { statusLong, statusColour, venueLine, isTodo } from '../../data/research';
 import Text from '../../components/Text.astro';
 import Icon from '../../components/Icon.astro';
+import Gallery from '../../components/Gallery.astro';
 
 export async function getStaticPaths() {
   const papers = await getCollection('research');
@@ -76,5 +77,11 @@ const hasBody = Boolean(paper.body?.trim());
         </section>
       )}
     </div>
+    {d.gallery.length > 0 && (
+      <section aria-labelledby="figures-h" class="mt-16 max-w-5xl border-t border-line pt-12">
+        <h2 id="figures-h" class="text-2xl font-bold tracking-tight">Figures</h2>
+        <div class="mt-8"><Gallery items={d.gallery} /></div>
+      </section>
+    )}
   </article>
 </BaseLayout>

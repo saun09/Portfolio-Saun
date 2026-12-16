@@ -8,6 +8,7 @@ import LinkList from '../../components/LinkList.astro';
 import Prose from '../../components/Prose.astro';
 import Text from '../../components/Text.astro';
 import Thumb from '../../components/Thumb.astro';
+import Gallery from '../../components/Gallery.astro';
 import { Image } from 'astro:assets';
 import FactStickers from '../../components/FactStickers.astro';
 import { stickerFacts } from '../../data/facts';
@@ -67,21 +68,7 @@ const links = [...d.links, ...(research ? [{ label: `Read about the paper`, url:
         <DetailSection label="Approach"><Prose size="lg"><Content /></Prose></DetailSection>
         {d.gallery.length > 0 && (
           <DetailSection label={d.gallery.length === 1 ? 'Photo' : 'Screens'}>
-            <div class="space-y-12">
-              {d.gallery.map((g) => (
-                <figure class:list={[g.size === 'narrow' ? 'max-w-sm' : 'w-full']} data-reveal>
-                  <Image
-                    src={g.src}
-                    alt={g.alt}
-                    widths={g.size === 'narrow' ? [360, 540, 720] : [640, 960, 1280, 1600]}
-                    sizes={g.size === 'narrow' ? '384px' : '(min-width: 1280px) 900px, calc(100vw - 2rem)'}
-                    loading="lazy"
-                    class="w-full rounded-2xl bg-paper ring-1 ring-line"
-                  />
-                  {g.caption && <figcaption class="mt-4 text-base leading-relaxed text-muted">{g.caption}</figcaption>}
-                </figure>
-              ))}
-            </div>
+            <Gallery items={d.gallery} />
           </DetailSection>
         )}
       </div>

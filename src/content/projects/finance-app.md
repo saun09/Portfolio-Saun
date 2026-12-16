@@ -31,15 +31,23 @@ accent: paper
 thumbnail: ../../assets/projects/finance-app/risk-profile-screen.png
 thumbnailAlt: The app's risk profile screen
 thumbnailPosition: 50% 6%
-cover: ../../assets/projects/finance-app/architecture.png
-coverAlt: "Architecture diagram. Offline: 436 survey responses are scored, labelled with a rule-based tier, split 80/20, and used to train and compare Random Forest, Gradient Boosting and a neural net, with Random Forest chosen. Online: the mobile app sends answers to the backend; with 4 answers a Random Forest predicts the tier and explains it with SHAP, with all 7 a rule-based score gives it; the final tier is the lower of the stated tier and the user's risk capacity, and is saved with its reasons."
+cover: ../../assets/research/financial-risk-profiling/architecture.png
+coverAlt: "Architecture diagram. Offline: 434 questionnaire responses are scored, labelled with a rule-based tier, split 80/20, and used to train and compare Random Forest, Gradient Boosting and a neural net, with Random Forest chosen. Online: the mobile app sends answers to the backend; with 4 answers a Random Forest predicts the tier and explains it with SHAP, with all 7 a rule-based score gives it; the final tier is the lower of the stated tier and the user's risk capacity, and is saved with its reasons."
 gallery:
   - src: ../../assets/projects/finance-app/risk-profile-screen.png
     alt: "The app's risk profile screen: recommended starting tier 2 of 5, with stated risk preference tier 4 and current capacity limit tier 2, and a next step to reach 4 months of emergency buffer."
     caption: Stated preference is Tier 4, but current capacity limits the final tier to Tier 2. The app shows the user what would raise it.
     size: narrow
-  - src: ../../assets/projects/finance-app/model-comparison.png
-    alt: "Model comparison table for 7-item and 4-item questionnaires. Random Forest: 79.3% and 78.2% accuracy. Gradient Boosting: 85.1% and 74.7%. MLP neural net: 94.3% and 75.9%. All models place 100% of predictions within one tier."
+  - src: ../../assets/research/financial-risk-profiling/app-model-explanation.png
+    alt: "The app's model explanation screen: a Tier 2 (Conservative) prediction at 72% confidence from 4 of 7 questions, with a prompt to answer the remaining 3 and a list of the answers that moved the prediction."
+    caption: The “why this tier” screen, ranking the answers that moved the prediction.
+    size: narrow
+  - src: ../../assets/research/financial-risk-profiling/app-target-mix.png
+    alt: "The app's target mix screen for tier 3 of 5: a donut chart of a ₹7,65,000 portfolio split into cash 8%, debt 45%, equity 31%, real assets 12% and alternatives 4%, with a note that equity is capped at 31% by the user's finances."
+    caption: The recommended mix, with equity capped at what the user’s finances support.
+    size: narrow
+  - src: ../../assets/research/financial-risk-profiling/test-performance-table.png
+    alt: "Held-out test performance table (347 training, 87 test rows). Random Forest: 79.3% and 78.2% accuracy at 7 and 4 items. Gradient Boosting: 85.1% and 74.7%. MLP neural net: 94.3% and 75.9%. All models place 100% of predictions within one tier."
     caption: Random Forest was chosen over the higher-scoring seven-item MLP because in full mode the tier comes from a deterministic formula, so the MLP’s accuracy would not change any user’s tier, while it would cost exact explanations. With 87 test rows, differences of a few points are within noise.
 ---
 

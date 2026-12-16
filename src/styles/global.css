@@ -10,7 +10,8 @@
 
 /*
   Dark-only palette. Contrast on --color-bg (#151312):
-  ink #ffffff 18.5:1 · muted #a39d96 6.9:1 · faint #8a847d 5.0:1 (4.6:1 on surface)
+  ink #ffffff 18.5:1 · muted #a39d96 6.9:1 · faint #a09a93 6.7:1
+  Over the brightest fluid glow (capped at L=0.032): muted 4.7:1, faint 4.6:1.
   orange #f26b38 6.1:1 · lime #c6ff40 15.7:1
   On orange/lime cards we use --color-bg for text (6.1:1 / 15.7:1).
   On the white profile card, accents use --color-orange-deep (#b8461c, 5.3:1 on white).
@@ -33,7 +34,7 @@
   --color-line: #36312d;
   --color-ink: #ffffff;
   --color-muted: #a39d96;
-  --color-faint: #8a847d;
+  --color-faint: #a09a93;
   --color-orange: #f26b38;
   --color-orange-deep: #b8461c;
   --color-lime: #c6ff40;
@@ -51,7 +52,7 @@
   @media (min-width: 1900px) { html { font-size: 118.75%; } }  /* 19px */
   @media (min-width: 2400px) { html { font-size: 137.5%; } }   /* 22px */
   body {
-    @apply bg-bg text-ink font-sans antialiased;
+    @apply text-ink font-sans antialiased; /* background lives on <html> so the fluid canvas can sit behind content */
     font-size: 1rem;
     line-height: 1.65;
   }

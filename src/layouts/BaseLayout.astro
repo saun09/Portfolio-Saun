@@ -69,6 +69,7 @@ const fact = getFact(factId);
     <slot name="head" />
   </head>
   <body class="flex min-h-screen flex-col">
+    <canvas id="fluid-bg" class="pointer-events-none fixed inset-0 -z-10 h-full w-full print:hidden" aria-hidden="true"></canvas>
     <a
       href="#main"
       class="sr-only z-50 rounded-lg bg-lime px-4 py-2 font-semibold text-bg focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
@@ -80,6 +81,35 @@ const fact = getFact(factId);
     </main>
     {fact && <FunFact fact={fact} />}
     <Footer />
+
+    <script>
+      // Interactive fluid background. Loaded only after the first pointer or touch
+      // movement (keeps initial page load fast), and never with reduced motion or
+      // data saver.
+      const canvas = document.getElementById('fluid-bg') as HTMLCanvasElement | null;
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+      const saveData = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData === true;
+      if (canvas && !reduceMotion.matches && !saveData) {
+        let handle: { stop(): void; pointer(e: PointerEvent | Touch): void } | null = null;
+        let booted = false;
+        const boot = (e: PointerEvent | TouchEvent) => {
+          if (booted) return;
+          booted = true;
+          window.removeEventListener('pointermove', boot);
+          window.removeEventListener('touchstart', boot);
+          const first = 'touches' in e ? e.touches[0] : e;
+          import('../scripts/fluid').then(({ startFluid }) => {
+            handle = startFluid(canvas);
+            if (handle && first) handle.pointer(first);
+          }).catch(() => { /* effect is optional */ });
+        };
+        window.addEventListener('pointermove', boot, { passive: true });
+        window.addEventListener('touchstart', boot, { passive: true });
+        reduceMotion.addEventListener('change', () => {
+          if (reduceMotion.matches) { handle?.stop(); canvas.remove(); }
+        });
+      }
+    </script>
 
     <script>
       // Subtle scroll reveal. CSS only hides [data-reveal] when JS is on and

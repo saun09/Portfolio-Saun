@@ -29,6 +29,7 @@ export const nav = [
   { href: '/experience', label: 'Experience', icon: 'briefcase' },
   { href: '/projects', label: 'Projects', icon: 'folder' },
   { href: '/research', label: 'Research', icon: 'book-open' },
+  { href: '/writing', label: 'Writing', icon: 'pen-line' },
   { href: '/beyond', label: 'Beyond code', icon: 'music' },
   { href: '/contact', label: 'Contact', icon: 'mail' },
 ] as const;

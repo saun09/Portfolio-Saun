@@ -118,4 +118,23 @@ const beyond = defineCollection({
     }),
 });
 
-export const collections = { experience, projects, research, beyond };
+const writing = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/writing' }),
+  schema: z.object({
+    title: z.string(),
+    date: z.coerce.date(),
+    url: z.url(), // the post on Medium
+    gist: z.string(), // 1–2 sentences, in prose
+    tags: z.array(z.string()).default([]),
+    // Cover image, kept exactly as on Medium. Lives in public/writing/ (served as-is so animated covers keep animating).
+    cover: z.object({
+      src: z.string(),
+      width: z.number(),
+      height: z.number(),
+      alt: z.string(),
+      fit: z.enum(['cover', 'contain']).default('cover'), // 'contain' for banner-shaped covers
+    }),
+  }),
+});
+
+export const collections = { experience, projects, research, beyond, writing };

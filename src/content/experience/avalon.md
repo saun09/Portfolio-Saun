@@ -7,7 +7,15 @@ start: May 2025
 end: Jul 2025
 order: 2
 projects: [xelly]
-highlights:
-  - Collaborated with business analysts to develop Xelly, a data-processing tool that cleans and groups 30,000+ rows per run, reducing preparation time by 50%; validated outputs against manually checked samples and deployed it to 5 analysts.
-  - Built an interactive analytics dashboard using Python, Prophet, and Plotly to visualize business trends and generate forecasts, enabling analysts to derive actionable insights from large datasets.
+metrics:
+  - value: 30,000+
+    label: rows cleaned and grouped per run
+  - value: 50%
+    label: less time spent preparing data
+  - value: "5"
+    label: analysts using it
 ---
+
+I worked with business analysts to develop Xelly, a data-processing tool that cleans and groups more than 30,000 rows per run and cut data preparation time by 50%. I validated its output against manually checked samples, then deployed it to five analysts.
+
+I also built an interactive analytics dashboard in Python, using Prophet and Plotly, to visualise business trends and generate forecasts so analysts could get insights from large datasets.

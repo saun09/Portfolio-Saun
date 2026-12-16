@@ -20,7 +20,9 @@ const experience = defineCollection({
     start: z.string(), // display string, e.g. "Dec 2025"
     end: z.string(),
     order: z.number(), // lower = shown first
-    highlights: z.array(z.string()),
+    // Up to three headline numbers. `value` is shown as written (e.g. "30,000+", "28%").
+    metrics: z.array(z.object({ value: z.string(), label: z.string() })).default([]),
+    // The story of the role goes in the Markdown body, as paragraphs.
     projects: z.array(z.string()).default([]), // slugs in the projects collection
     fact: z.enum(factIds).optional(),
   }),

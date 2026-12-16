@@ -135,7 +135,7 @@ The swirl that follows the cursor is a small WebGL2 fluid simulation in `src/scr
 - It loads only after the first mouse or touch movement, so it doesn't slow the first page load.
 - It stays off for visitors with reduced motion or data saver turned on, and in browsers without WebGL2.
 - It pauses when the tab is hidden and stops a few seconds after the cursor stops.
-- To tune it, edit the constants at the top of the file (`CURL`, `SPLAT_RADIUS`, `DYE_DISSIPATION`, colours).
+- To tune it, edit the constants at the top of the file: `CURL`, `SPLAT_RADIUS` and `DYE_DISSIPATION` for the motion, `HUE_FROM`/`HUE_TO` for the colours (currently electric blue to magenta). Orange and lime are avoided on purpose: they turn brown/olive at the brightness needed to keep text readable.
 - **`MAX_LUMINANCE` keeps text readable.** It caps how bright the backdrop can get, so grey text keeps WCAG AA contrast. Don't raise it above 0.032 unless you also lighten `--color-muted` and `--color-faint`.
 - To remove the effect, delete the `<canvas id="fluid-bg">` and its loader script in `src/layouts/BaseLayout.astro`.
 

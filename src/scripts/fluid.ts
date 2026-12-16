@@ -19,16 +19,21 @@ const DYE_DISSIPATION = 1.1;
 const CURL = 22; // swirliness
 const SPLAT_RADIUS = 0.22; // percent of screen
 const SPLAT_FORCE = 5200;
-const INTENSITY = 0.55; // overall brightness of the dye
+const INTENSITY = 0.9; // overall brightness of the dye (the luminance cap below still applies)
 // Max relative luminance of the final backdrop (page bg #151312 is ~0.007).
 // At 0.032, muted text (#a39d96, L≈0.343) keeps (0.343+0.05)/(0.032+0.05) ≈ 4.8:1.
 const MAX_LUMINANCE = 0.032;
 const IDLE_STOP_MS = 7000; // stop rendering after this long without input
 const CANVAS_SCALE = 0.75; // render at 75% of CSS pixels (fluid is soft anyway)
 
-const ORANGE: [number, number, number] = [0.95, 0.42, 0.22];
-const LIME: [number, number, number] = [0.78, 1.0, 0.25];
-const DYE_AMOUNT = 0.16;
+// Dye colours: a slow cycle through electric blue → violet → magenta.
+// These hues complement the page's orange and lime, and (unlike orange/lime)
+// stay vivid at the low brightness needed to keep text readable. Neighbouring
+// hues also mix cleanly where swirls overlap, instead of turning muddy.
+const HUE_FROM = 225; // electric blue
+const HUE_TO = 320; // magenta
+const HUE_SPEED = 0.00045; // per ms
+const DYE_AMOUNT = 0.22;
 
 // ---- Shaders ---------------------------------------------------------------
 const VS = `#version 300 es
@@ -128,6 +133,9 @@ vec3 toLinear (vec3 c) { return mix(c / 12.92, pow((c + 0.055) / 1.055, vec3(2.4
 float luminance (vec3 c) { return dot(toLinear(clamp(c, 0.0, 1.0)), vec3(0.2126, 0.7152, 0.0722)); }
 void main () {
   vec3 glow = min(texture(uTexture, vUv).rgb, vec3(1.0)) * intensity;
+  // Keep colours clean: strip most of the grey component that builds up
+  // where swirls overlap, so mixes stay vivid instead of greying out.
+  glow = max(glow - 0.6 * min(glow.r, min(glow.g, glow.b)), 0.0);
   // Readability guard: we draw the final pixel (page background + glow) and
   // cap its relative luminance, so text on top keeps WCAG AA contrast
   // (muted grey text stays at >= 4.5:1). Bisection finds the largest scale k.
@@ -373,9 +381,17 @@ export function startFluid(canvas: HTMLCanvasElement): FluidHandle | null {
   const onTouch = (e: TouchEvent) => { if (e.touches[0]) pointer(e.touches[0]); };
   const onTouchStart = (e: TouchEvent) => { ptr.init = false; onTouch(e); };
 
+  function hsv(h: number, s: number, v: number): [number, number, number] {
+    const f = (n: number) => {
+      const k = (n + h / 60) % 6;
+      return v - v * s * Math.max(0, Math.min(k, 4 - k, 1));
+    };
+    return [f(5), f(3), f(1)];
+  }
   function dyeColor(t: number): [number, number, number] {
-    const k = (Math.sin(t * 0.0006) + 1) / 2;
-    return [0, 1, 2].map((i) => (ORANGE[i] * (1 - k) + LIME[i] * k) * DYE_AMOUNT) as [number, number, number];
+    const k = (Math.sin(t * HUE_SPEED) + 1) / 2;
+    const [r, g, b] = hsv(HUE_FROM + (HUE_TO - HUE_FROM) * k, 0.9, 1);
+    return [r * DYE_AMOUNT, g * DYE_AMOUNT, b * DYE_AMOUNT];
   }
 
   // ---- Loop

@@ -1,0 +1,25 @@
+# build output
+dist/
+.astro/
+.vercel/
+
+# dependencies
+node_modules/
+
+# logs
+npm-debug.log*
+
+# env
+.env
+.env.*
+
+# OS / editor
+.DS_Store
+Thumbs.db
+
+# PRIVACY: the original resume contains a phone number and postal code.
+# Never commit it. The public, redacted resume is generated into public/.
+/resume.pdf
+/Resume*.pdf
+/*.pdf
+/assets/private/

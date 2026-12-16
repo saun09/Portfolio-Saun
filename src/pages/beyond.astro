@@ -6,7 +6,7 @@ import PageHeader from '../components/PageHeader.astro';
 import SectionHeading from '../components/SectionHeading.astro';
 import BulletList from '../components/BulletList.astro';
 import Icon from '../components/Icon.astro';
-import Polaroids from '../components/Polaroids.astro';
+import MusicCard from '../components/MusicCard.astro';
 
 const all = (await getCollection('beyond')).sort((a, b) => a.data.order - b.data.order);
 const by = (c: string) => all.filter((e) => e.data.category === c);
@@ -25,18 +25,7 @@ const service = by('service');
 
     <section aria-labelledby="music-h" class="mt-14">
       <h2 id="music-h" class="sr-only">Music</h2>
-      {music.map((m) => (
-        <article class="rounded-3xl bg-orange p-6 text-bg sm:p-8 xl:p-10" data-reveal>
-          <div class="flex items-center gap-3">
-            <Icon name="music" size={28} />
-            <h3 class="text-2xl font-bold uppercase tracking-tight">{m.data.title}</h3>
-          </div>
-          {m.data.role && <p class="mt-3 font-semibold leading-snug">{m.data.role}</p>}
-          {m.data.period && <p class="mt-1 text-sm font-medium">{m.data.period}</p>}
-          <ul class="mt-4 space-y-2">{m.data.highlights.map((h) => <li class="font-medium">{h}</li>)}</ul>
-          {m.data.polaroids.length > 0 && <Polaroids photos={m.data.polaroids} />}
-        </article>
-      ))}
+      {music.map((m) => <MusicCard entry={m} />)}
     </section>
 
     <section aria-labelledby="awards-h" class="mt-24">

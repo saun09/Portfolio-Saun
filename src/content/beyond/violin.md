@@ -5,6 +5,21 @@ role: Lead Violinist, Octavium (college band) · Raikar Academy of Music (Hindus
 period: Feb 2010 – Present
 highlights:
   - Led an 18-member college band, arranging 7+ pieces and directing rehearsals for 10+ performances at events.
+since: "2010"
+ensembles:
+  - name: Octavium
+    kind: College band
+  - name: Raikar Academy of Music
+    kind: Hindustani classical
+  - name: Colors of Violin
+    kind: Orchestra
+stats:
+  - value: "18"
+    label: members in the college band I led
+  - value: 7+
+    label: pieces arranged
+  - value: 10+
+    label: performances at events
 polaroids:
   - src: ../../assets/beyond/violin-on-stage.png
     alt: Saundarya playing the violin on stage in front of a red marquee-light backdrop.

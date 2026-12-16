@@ -106,6 +106,10 @@ const beyond = defineCollection({
       highlights: z.array(z.string()).default([]),
       photo: image().optional(),
       photoAlt: z.string().optional(),
+      // Music card extras: ensembles shown as "tickets", numbers shown as bubbles.
+      ensembles: z.array(z.object({ name: z.string(), kind: z.string() })).default([]),
+      stats: z.array(z.object({ value: z.string(), label: z.string() })).default([]),
+      since: z.string().optional(), // year shown on the round stamp, e.g. "2010"
       // Polaroid-style photos (shown in the card). `position` is the CSS object-position of the crop.
       polaroids: z
         .array(z.object({ src: image(), alt: z.string(), caption: z.string(), position: z.string().default('center') }))

@@ -19,13 +19,13 @@ const service = by('service');
   description="Saundarya Subramaniam beyond code: violin since 2010, a national scholarship, leadership roles and six years of music therapy volunteering."
   fact="beyond-code"
 >
-  <div class="container-page max-w-4xl">
+  <div class="container-page">
     <PageHeader first="Beyond" second="Code" intro="I’ve played the violin since 2010, in Hindustani classical, a college band and an orchestra." />
 
     <section aria-labelledby="music-h" class="mt-14">
       <h2 id="music-h" class="sr-only">Music</h2>
       {music.map((m) => (
-        <article class="rounded-3xl bg-orange p-6 text-bg sm:p-8" data-reveal>
+        <article class="rounded-3xl bg-orange p-6 text-bg sm:p-8 xl:p-10" data-reveal>
           <div class="flex items-center gap-3">
             <Icon name="music" size={28} />
             <h3 class="text-2xl font-bold uppercase tracking-tight">{m.data.title}</h3>
@@ -39,7 +39,7 @@ const service = by('service');
 
     <section aria-labelledby="awards-h" class="mt-24">
       <SectionHeading id="awards-h" first="Awards" second="& Honours" />
-      <ul class="mt-10 grid gap-4 sm:grid-cols-3">
+      <ul class="mt-10 grid gap-4 sm:grid-cols-3 xl:gap-6">
         {awards.map((a) => (
           <li class="rounded-3xl border border-line bg-surface p-6" data-reveal>
             <Icon name="award" size={26} class="text-lime" />
@@ -53,7 +53,7 @@ const service = by('service');
 
     <section aria-labelledby="lead-h" class="mt-24">
       <SectionHeading id="lead-h" first="Leadership" second="& Teams" />
-      <div class="mt-10 space-y-6">
+      <div class="mt-10 grid items-start gap-6 xl:grid-cols-2">
         {leadership.map((l) => (
           <article class="overflow-hidden rounded-3xl border border-line bg-surface" data-reveal>
             {l.data.photo && (
@@ -61,7 +61,7 @@ const service = by('service');
                 src={l.data.photo}
                 alt={l.data.photoAlt ?? ''}
                 widths={[480, 800, 1200]}
-                sizes="(min-width: 896px) 832px, calc(100vw - 2rem)"
+                sizes="(min-width: 1280px) 50vw, calc(100vw - 2rem)"
                 class="aspect-[16/10] w-full object-cover sm:aspect-[16/8]"
                 loading="lazy"
               />

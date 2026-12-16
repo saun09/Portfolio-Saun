@@ -11,10 +11,11 @@ const rows = [
 ];
 ---
 <BaseLayout title="Contact" description="Contact Saundarya Subramaniam by email or LinkedIn, see her GitHub, or download her resume.">
-  <div class="container-page max-w-4xl">
+  <div class="container-page">
     <PageHeader first="Get in" second="Touch" intro="Email is the quickest way to reach me." />
 
-    <ul class="mt-12 space-y-3">
+    <div class="mt-12 grid items-start gap-6 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] xl:gap-10">
+    <ul class="space-y-3">
       {rows.map((r) => (
         <li class="flex items-center gap-3 rounded-3xl border border-line bg-surface p-3 pr-4 sm:p-4" data-reveal>
           <span aria-hidden="true" class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-surface-2 text-orange">
@@ -45,7 +46,7 @@ const rows = [
     </ul>
     <p class="sr-only" role="status" aria-live="polite" data-copy-status></p>
 
-    <section aria-labelledby="resume-h" class="mt-12 rounded-3xl bg-lime p-6 text-bg sm:p-8" data-reveal>
+    <section aria-labelledby="resume-h" class="rounded-3xl bg-lime p-6 text-bg sm:p-8 xl:p-10" data-reveal>
       <h2 id="resume-h" class="text-2xl font-bold uppercase tracking-tight">Resume</h2>
       <p class="mt-2 font-medium">One page: education, experience, research, awards and activities.</p>
       <div class="mt-5 flex flex-wrap gap-3">
@@ -57,6 +58,7 @@ const rows = [
         </a>
       </div>
     </section>
+    </div>
   </div>
 </BaseLayout>
 

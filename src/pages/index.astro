@@ -12,25 +12,25 @@ import { site } from '../data/site';
 const featured = (await getCollection('projects', (p) => p.data.featured)).sort((a, b) => a.data.order - b.data.order);
 ---
 <BaseLayout ogType="profile">
-  <div class="container-page grid gap-12 pt-10 sm:pt-14 lg:grid-cols-[22rem_1fr] lg:gap-16">
-    <div class="lg:sticky lg:top-28 lg:self-start">
+  <div class="container-page grid gap-12 pt-10 sm:pt-14 lg:grid-cols-[minmax(20rem,26rem)_1fr] lg:gap-16 xl:gap-24">
+    <div class="lg:sticky lg:top-28 lg:self-start lg:pb-10">
       <ProfileCard />
     </div>
 
     <div class="min-w-0 space-y-24">
-      <section aria-labelledby="intro-heading" class="@container">
+      <section aria-labelledby="intro-heading" class="@container lg:flex lg:min-h-[calc(100svh-9rem)] lg:flex-col lg:justify-center lg:pb-10">
         <h2 id="intro-heading" class="display display-fit">
           <span class="block">AI + Full-stack</span>
           <span class="second block">Developer</span>
         </h2>
-        <p class="mt-6 max-w-xl text-lg leading-relaxed text-muted">{site.education}</p>
+        <p class="mt-6 max-w-2xl text-lg leading-relaxed text-muted xl:text-xl">{site.education}</p>
         <div class="mt-10"><Stats /></div>
         <div class="mt-12"><SkillCards /></div>
       </section>
 
       <section aria-labelledby="work-heading">
         <SectionHeading id="work-heading" first="Featured" second="Work" />
-        <ul class="mt-10 space-y-2">
+        <ul class="mt-10 grid gap-2 2xl:grid-cols-2 2xl:gap-x-6">
           {featured.map((p) => (
             <ProjectRow
               href={`/projects/${p.id}`}

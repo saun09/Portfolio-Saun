@@ -16,12 +16,12 @@ const rendered = await Promise.all(jobs.map(async (j) => ({ job: j, Content: (aw
   description="Saundarya Subramaniam’s work experience: Full-stack Developer Intern at Rove Health and AI/ML Intern at Avalon Global Research."
   fact="rove-health"
 >
-  <div class="container-page max-w-4xl">
+  <div class="container-page">
     <PageHeader first="Work" second="Experience" />
-    <ol class="mt-14 space-y-6">
+    <ol class="mt-14 grid gap-6 xl:grid-cols-2">
       {rendered.map(({ job, Content }) => (
         <li data-reveal>
-          <article class="rounded-3xl border border-line bg-surface p-6 sm:p-8" aria-labelledby={`job-${job.id}`}>
+          <article class="h-full rounded-3xl border border-line bg-surface p-6 sm:p-8 xl:p-10" aria-labelledby={`job-${job.id}`}>
             <div class="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6">
               <h2 id={`job-${job.id}`} class="text-2xl font-bold tracking-tight sm:text-3xl">
                 {job.data.company}

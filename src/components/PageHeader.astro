@@ -5,6 +5,6 @@ const { first, second, intro } = Astro.props;
 ---
 <header class="pt-12 sm:pt-16">
   <SectionHeading level={1} first={first} second={second} reveal={false} />
-  {intro && <p class="mt-6 max-w-2xl text-lg leading-relaxed text-muted">{intro}</p>}
+  {intro && <p class="mt-6 max-w-3xl text-lg xl:text-xl leading-relaxed text-muted">{intro}</p>}
   <slot />
 </header>

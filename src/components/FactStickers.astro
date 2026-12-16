@@ -1,6 +1,6 @@
 ---
 /**
- * "Did you know?" stickers about my work on a project.
+ * "Did you know?" stickers (sourced facts), shown around a project cover.
  *
  * Layout
  * - Below 1280px: a 2-column grid under the cover image (never covers content).
@@ -12,10 +12,11 @@
  * - A slow, desynchronised bob afterwards; hover straightens a sticker.
  */
 import Icon from './Icon.astro';
-import type { WorkFact } from '../data/facts';
+import type { StickerSet } from '../data/facts';
 
-interface Props { facts: WorkFact[]; project: string; overlay?: boolean }
-const { facts, project, overlay = false } = Astro.props;
+interface Props { set: StickerSet; overlay?: boolean }
+const { set, overlay = false } = Astro.props;
+const facts = set.facts;
 
 const tone = {
   lime: 'bg-lime text-bg',
@@ -26,7 +27,7 @@ const tone = {
 const tilt = ['6deg', '-5deg', '4deg', '-3deg'];
 ---
 <aside
-  aria-label={`Did you know? Facts about my work on ${project}`}
+  aria-label={`Did you know? ${set.topic}`}
   class:list={['stickers', overlay && 'stickers--overlay']}
   data-stickers
 >
@@ -37,8 +38,12 @@ const tilt = ['6deg', '-5deg', '4deg', '-3deg'];
           <p class="flex items-center gap-1.5 text-[0.7rem] font-bold uppercase tracking-[0.16em]">
             <Icon name="sparkles" size={14} strokeWidth={2.5} /> Did you know?
           </p>
-          <p class="mt-2 text-5xl font-extrabold leading-none tracking-tight">{f.value}</p>
+          <p class:list={["mt-2 font-extrabold leading-none tracking-tight", f.value.length > 6 ? "text-4xl" : "text-5xl"]}>{f.value}</p>
           <p class="mt-2 text-[0.95rem] font-medium leading-snug">{f.text}</p>
+          <p class="mt-3 text-xs font-semibold">
+            Source:{" "}
+            <a href={f.source.url} target="_blank" rel="noopener" class="inline-flex min-h-6 items-center underline decoration-1 underline-offset-2 hover:decoration-2">{f.source.label}<span class="sr-only"> (opens in a new tab)</span></a>
+          </p>
         </div>
       </li>
     ))}

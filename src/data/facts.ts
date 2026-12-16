@@ -63,22 +63,57 @@ export function getFact(id: FactId | undefined): Fact | undefined {
 }
 
 /**
- * "Did you know?" stickers about my own work, shown on project pages.
+ * "Did you know?" stickers shown around a project's cover image.
  * Keyed by project slug (the file name in src/content/projects).
- * `value` is the big number; `text` finishes the sentence. Facts only.
+ * `value` is the big number; `text` finishes the sentence. Every sticker
+ * needs a source; it is shown as a link and listed on /sources.
  */
 export type StickerTone = 'lime' | 'violet' | 'cyan' | 'pink';
-export interface WorkFact {
+export interface StickerFact {
   value: string;
   text: string;
   tone: StickerTone;
+  source: FactSource;
+}
+export interface StickerSet {
+  topic: string; // used for the aria-label and the Sources page heading
+  facts: StickerFact[];
 }
 
-export const workFacts: Record<string, WorkFact[]> = {
-  'rove-health': [
-    { value: '28%', text: 'more relevant answers than plain keyword search, from the health assistant I built.', tone: 'lime' },
-    { value: '60%', text: 'cut from the health assistant’s running costs.', tone: 'violet' },
-    { value: '6', text: 'hormone test-strip types, all covered by one labelling standard I set.', tone: 'cyan' },
-    { value: '100+', text: 'people used the app in a live pilot, and their feedback became features.', tone: 'pink' },
-  ],
+export const stickerFacts: Record<string, StickerSet> = {
+  'rove-health': {
+    topic: 'Women’s health in India',
+    facts: [
+      {
+        value: '1 in 5',
+        text: 'Indian women aged 18 to 40 met the Rotterdam criteria for PCOS in a nationwide ICMR study (19.6%).',
+        tone: 'lime',
+        source: { label: 'JAMA Network Open, 2024', url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC11581580/' },
+      },
+      {
+        value: '77.6%',
+        text: 'of women aged 15 to 24 used hygienic period products in 2019–21, up from 57.6% in 2015–16.',
+        tone: 'violet',
+        source: {
+          label: 'CEDA, Ashoka University',
+          url: 'https://ceda.ifre.org.in/decoding-menstrual-hygiene-in-india-the-strides-that-we-have-made-and-the-battles-yet-to-be-won/',
+        },
+      },
+      {
+        value: '57%',
+        text: 'of women aged 15 to 49 in India were anaemic in 2019–21, up from 53.1% in 2015–16.',
+        tone: 'cyan',
+        source: { label: 'Ministry of Health, PIB', url: 'https://pib.gov.in/PressReleasePage.aspx?PRID=1847435' },
+      },
+      {
+        value: '43 million',
+        text: 'women in India are estimated to live with endometriosis, a quarter of the global burden.',
+        tone: 'pink',
+        source: {
+          label: 'The George Institute',
+          url: 'https://www.georgeinstitute.org/news-and-media/news/breaking-the-silence-understanding-the-impact-of-endometriosis-on-women-and-their-partners-lives',
+        },
+      },
+    ],
+  },
 };

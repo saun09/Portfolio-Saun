@@ -93,6 +93,8 @@ To show a fact on a page:
 
 The new fact appears on `/sources` automatically.
 
+**Stickers on project pages.** The colourful “Did you know?” stickers around a project’s cover image come from `stickerFacts` in the same file, keyed by project slug (for example `rove-health`). Each needs a `value` (the big number), a `text`, a `tone` (`lime`, `violet`, `cyan` or `pink`) and a `source`. They also appear on `/sources`.
+
 How the card behaves:
 - **Desktop:** it slides in at the bottom-right after a little scrolling.
 - **Mobile:** it sits at the end of the page content, so it never covers anything.

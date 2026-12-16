@@ -1,13 +1,21 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHeader from '../components/PageHeader.astro';
-import { facts } from '../data/facts';
+import { facts, stickerFacts, type FactSource } from '../data/facts';
+
+// Pop-up facts plus the sticker facts on project pages, in one list.
+const all: { topic: string; text: string; sources: readonly FactSource[] }[] = [
+  ...facts,
+  ...Object.values(stickerFacts).flatMap((set) =>
+    set.facts.map((f) => ({ topic: set.topic, text: `${f.value} ${f.text}`, sources: [f.source] })),
+  ),
+];
 ---
 <BaseLayout title="Sources" description="Sources for the facts shown on Saundarya Subramaniam’s portfolio.">
   <div class="container-page">
     <PageHeader first="Sources" second="Cited" intro="Every “Did you know?” fact on this site, with where it comes from." />
     <ol class="mt-12 grid gap-4 md:grid-cols-2">
-      {facts.map((f) => (
+      {all.map((f) => (
         <li class="h-full rounded-3xl border border-line bg-surface p-6" data-reveal>
           <p class="eyebrow">{f.topic}</p>
           <p class="mt-2 leading-relaxed">{f.text}</p>

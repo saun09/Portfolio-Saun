@@ -1,0 +1,27 @@
+---
+import Thumb from './Thumb.astro';
+import Icon from './Icon.astro';
+import type { ImageMetadata } from 'astro';
+interface Props {
+  href: string;
+  title: string;
+  summary: string;
+  meta?: string;
+  icon: string;
+  accent: 'orange' | 'lime' | 'paper';
+  image?: ImageMetadata;
+  headingLevel?: 'h2' | 'h3';
+}
+const { href, title, summary, meta, icon, accent, image, headingLevel: H = 'h3' } = Astro.props;
+---
+<li data-reveal>
+  <a href={href} class="group flex items-center gap-4 rounded-3xl p-2 transition-colors hover:bg-surface sm:gap-5 sm:p-3">
+    <Thumb icon={icon} accent={accent} image={image} />
+    <div class="min-w-0 flex-1">
+      <H class="text-lg font-semibold leading-snug sm:text-xl">{title}</H>
+      <p class="mt-1 text-sm leading-snug text-muted">{summary}</p>
+      {meta && <p class="mt-1.5 text-xs text-faint">{meta}</p>}
+    </div>
+    <Icon name="arrow-up-right" size={22} class="shrink-0 self-start text-orange transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+  </a>
+</li>

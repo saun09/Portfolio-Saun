@@ -1,0 +1,58 @@
+---
+import { Picture } from 'astro:assets';
+import Icon from './Icon.astro';
+import photo from '../assets/saundarya.png';
+import { site } from '../data/site';
+
+const socials = [
+  { href: `mailto:${site.email}`, label: 'Email', icon: 'mail' },
+  { href: site.github, label: 'GitHub', icon: 'github' },
+  { href: site.linkedin, label: 'LinkedIn', icon: 'linkedin' },
+];
+---
+<section aria-labelledby="profile-name" class="on-paper relative overflow-hidden rounded-[2rem] bg-paper p-6 pb-7 text-center text-paper-ink shadow-2xl shadow-black/40 sm:p-8">
+  <!-- Decorative dashed arcs -->
+  <svg aria-hidden="true" class="pointer-events-none absolute -left-16 -top-24 h-64 w-64 text-orange" viewBox="0 0 200 200" fill="none">
+    <circle cx="100" cy="100" r="90" stroke="currentColor" stroke-width="3" stroke-dasharray="10 9" stroke-linecap="round" />
+  </svg>
+  <svg aria-hidden="true" class="pointer-events-none absolute -right-24 top-10 h-56 w-56 text-orange" viewBox="0 0 200 200" fill="none">
+    <circle cx="100" cy="100" r="90" stroke="currentColor" stroke-width="3" stroke-dasharray="10 9" stroke-linecap="round" />
+  </svg>
+
+  <div class="relative mx-auto aspect-[4/5] w-full max-w-[15rem] overflow-hidden rounded-3xl bg-orange/10 ring-1 ring-black/10">
+    <Picture
+      src={photo}
+      alt="Portrait of Saundarya Subramaniam, smiling, in a light blue shirt."
+      widths={[240, 360, 480, 720]}
+      sizes="(min-width: 640px) 240px, 60vw"
+      formats={['avif', 'webp']}
+      loading="eager"
+      fetchpriority="high"
+      class="h-full w-full object-cover object-[50%_28%]"
+    />
+  </div>
+
+  <h1 id="profile-name" class="relative mt-6 text-[1.75rem] font-bold leading-tight tracking-tight sm:text-3xl">
+    {site.name}
+  </h1>
+  <span aria-hidden="true" class="relative mx-auto mt-3 flex h-9 w-9 items-center justify-center rounded-full bg-orange text-paper-ink">
+    <Icon name="music" size={18} />
+  </span>
+  <p class="relative mx-auto mt-3 max-w-[18rem] text-[0.95rem] leading-relaxed text-paper-muted">
+    {site.tagline}
+  </p>
+  <ul class="relative mt-5 flex justify-center gap-2" aria-label="Find me online">
+    {socials.map((s) => (
+      <li>
+        <a
+          href={s.href}
+          class="flex h-11 w-11 items-center justify-center rounded-full text-orange-deep transition-colors hover:bg-orange/10"
+          {...(s.href.startsWith('http') ? { rel: 'me noopener', target: '_blank' } : {})}
+        >
+          <Icon name={s.icon} size={22} />
+          <span class="sr-only">{s.label}{s.href.startsWith('http') ? ' (opens in a new tab)' : ''}</span>
+        </a>
+      </li>
+    ))}
+  </ul>
+</section>

@@ -1,0 +1,10 @@
+---
+/**
+ * Marks a content gap. Visible in `npm run dev`, renders nothing in production.
+ * `npm run build` also prints every TODO found in src/content and src/data.
+ */
+interface Props { note?: string }
+const { note } = Astro.props;
+const show = import.meta.env.DEV;
+---
+{show && <span class="todo" title={note}>TODO{note ? `: ${note}` : ''}</span>}

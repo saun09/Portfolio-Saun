@@ -1,0 +1,40 @@
+---
+title: Rove Health
+summary: Women’s health app with cycle prediction, an AI health assistant and hormone test-strip reading.
+period: Dec 2025 – Oct 2026
+context: Full-stack Developer Intern, Rove Health
+problem: Rove Health is a menstrual tracking app with cycle prediction and a chatbot where women can ask health questions. It also reads at-home hormone test strips, so a woman can pee on a stick and see her hormone levels.
+role:
+  - Built the AI behind the health assistant.
+  - Built the hormone test-strip reading using grayscale transformation and image-processing techniques.
+  - Led dataset creation and annotation for the test strips, setting one labelling standard across six strip types.
+  - Recruited and mentored 2 engineering interns to annotate the data.
+  - Ran a live pilot with 100+ users and turned feedback into product features.
+stack:
+  - MCP
+  - LLMs
+  - Prompt engineering (incl. one-shot)
+  - Image processing
+  - TODO
+results:
+  - Health assistant found relevant answers 28% more often than keyword search.
+  - Cut the assistant’s running costs by 60%.
+  - Live pilot with 100+ users.
+  - One labelling standard across six hormone test-strip types.
+links: []
+featured: true
+order: 1
+icon: heart-pulse
+accent: orange
+fact: rove-health
+---
+
+## Health assistant
+
+I built the assistant with an MCP approach. I wrote 4–5 different prompts, using prompting techniques such as one-shot prompting. A question passes through several models, and the result is then sent to the LLM that writes the final answer.
+
+## Hormone test strips
+
+To read a strip, I used grayscale transformation and other image-processing techniques to estimate hormone levels. I also led dataset creation and annotation, wrote one labelling standard that covers six strip types, and recruited and mentored two engineering interns to do the annotation.
+
+<!-- TODO: add the app's stack (languages, frameworks, models) and a public link if there is one. -->

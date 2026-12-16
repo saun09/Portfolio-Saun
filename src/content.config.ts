@@ -1,0 +1,88 @@
+import { defineCollection } from 'astro:content';
+import { glob } from 'astro/loaders';
+import { z } from 'astro/zod';
+import { factIds } from './data/facts';
+
+const link = z.object({ label: z.string(), url: z.string() });
+
+/**
+ * Optional text fields: leave them out (or set to "TODO") when unknown.
+ * Layouts render a visible TODO marker in `npm run dev` and nothing in production;
+ * `npm run build` lists every TODO it finds.
+ */
+const experience = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/experience' }),
+  schema: z.object({
+    company: z.string(),
+    companyNote: z.string().optional(),
+    role: z.string(),
+    location: z.string(),
+    start: z.string(), // display string, e.g. "Dec 2025"
+    end: z.string(),
+    order: z.number(), // lower = shown first
+    highlights: z.array(z.string()),
+    projects: z.array(z.string()).default([]), // slugs in the projects collection
+    fact: z.enum(factIds).optional(),
+  }),
+});
+
+const projects = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/projects' }),
+  schema: ({ image }) =>
+    z.object({
+      title: z.string(),
+      summary: z.string(), // one line, used in lists
+      period: z.string(),
+      context: z.string().optional(), // e.g. "Rove Health internship", "Hackathon"
+      problem: z.string(),
+      role: z.array(z.string()), // what *I* did; team work states only my part
+      stack: z.array(z.string()).default([]),
+      results: z.array(z.string()).default([]),
+      links: z.array(link).default([]),
+      research: z.string().optional(), // slug in the research collection
+      featured: z.boolean().default(false),
+      order: z.number(),
+      icon: z.string().default('folder'), // lucide-static icon name for the generated thumbnail
+      accent: z.enum(['orange', 'lime', 'paper']).default('orange'),
+      thumbnail: image().optional(),
+      thumbnailAlt: z.string().optional(),
+      fact: z.enum(factIds).optional(),
+    }),
+});
+
+const research = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/research' }),
+  schema: z.object({
+    title: z.string(),
+    shortTitle: z.string(),
+    status: z.enum(['published', 'in-press']),
+    venue: z.string(),
+    publisher: z.string(),
+    year: z.number(),
+    authors: z.array(z.string()),
+    authorsNote: z.string().optional(),
+    contribution: z.array(z.string()),
+    highlights: z.array(z.string()).default([]),
+    links: z.array(link).default([]),
+    project: z.string().optional(), // slug in the projects collection
+    order: z.number(),
+    fact: z.enum(factIds).optional(),
+  }),
+});
+
+const beyond = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/beyond' }),
+  schema: ({ image }) =>
+    z.object({
+      title: z.string(),
+      category: z.enum(['music', 'award', 'leadership', 'service']),
+      role: z.string().optional(),
+      period: z.string().optional(),
+      highlights: z.array(z.string()).default([]),
+      photo: image().optional(),
+      photoAlt: z.string().optional(),
+      order: z.number(),
+    }),
+});
+
+export const collections = { experience, projects, research, beyond };

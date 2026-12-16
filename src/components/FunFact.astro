@@ -1,0 +1,141 @@
+---
+/**
+ * "Did you know?" card.
+ *
+ * Behaviour
+ * - Mobile (< 768px) or no JS: a normal card in the page flow after the main
+ *   content, so it can never cover anything.
+ * - Desktop with JS: fixed in the bottom-right corner, shown after the reader
+ *   has scrolled a little. While it is visible the page gets extra bottom
+ *   padding so the end of the content can still be scrolled clear of it.
+ * - Dismissing hides every fact card for the rest of the visit (sessionStorage).
+ *   The dismissed state is applied by an inline script in <head>, before paint.
+ * - Keyboard: reachable with Tab, close with the button or Esc; focus then
+ *   moves to <main> so it is never lost.
+ * - Reduced motion: no transitions.
+ */
+import Icon from './Icon.astro';
+import type { Fact } from '../data/facts';
+interface Props { fact: Fact }
+const { fact } = Astro.props;
+---
+<div class="fact-slot container-page mt-16" data-fact-slot>
+  <aside
+    class="fact relative max-w-md rounded-3xl border border-line bg-surface p-5 pr-14 shadow-2xl shadow-black/50"
+    aria-labelledby="fact-title"
+    data-fact
+  >
+    <p id="fact-title" class="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-lime">
+      <Icon name="lightbulb" size={16} />
+      Did you know?
+    </p>
+    <p class="mt-2 text-[0.95rem] leading-relaxed text-ink">{fact.text}</p>
+    {fact.sources.length > 0 && (
+      <p class="mt-3 text-xs text-muted">
+        {fact.sources.length === 1 ? 'Source: ' : 'Sources: '}
+        {fact.sources.map((s, i) => (
+          <>
+            {i > 0 && ', '}
+            <a href={s.url} class="link-u text-ink hover:text-lime" target="_blank" rel="noopener">
+              {s.label}<span class="sr-only"> (opens in a new tab)</span>
+            </a>
+          </>
+        ))}
+      </p>
+    )}
+    <button
+      type="button"
+      class="absolute right-3 top-3 flex h-11 w-11 items-center justify-center rounded-full text-muted transition-colors hover:bg-surface-2 hover:text-ink"
+      data-fact-close
+    >
+      <Icon name="x" size={20} />
+      <span class="sr-only">Dismiss fact for this visit</span>
+    </button>
+  </aside>
+</div>
+
+<style>
+  :global(html.facts-dismissed) [data-fact-slot] { display: none; }
+
+  @media (min-width: 768px) {
+    :global(html.js) [data-fact-slot] {
+      position: fixed;
+      right: 1.25rem;
+      bottom: 1.25rem;
+      z-index: 30;
+      width: min(26rem, calc(100vw - 2.5rem));
+      max-width: none;
+      margin: 0;
+      padding: 0;
+    }
+    :global(html.js) [data-fact]:not(.is-shown) {
+      visibility: hidden;
+      opacity: 0;
+      transform: translateY(16px);
+    }
+  }
+  @media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
+    :global(html.js) [data-fact] {
+      transition: opacity 0.35s ease, transform 0.35s ease, visibility 0s linear 0s;
+    }
+    :global(html.js) [data-fact]:not(.is-shown) {
+      transition: opacity 0.25s ease, transform 0.25s ease, visibility 0s linear 0.25s;
+    }
+  }
+</style>
+
+<script>
+  const KEY = 'facts-dismissed';
+  const slot = document.querySelector<HTMLElement>('[data-fact-slot]');
+  const card = slot?.querySelector<HTMLElement>('[data-fact]');
+  const close = slot?.querySelector<HTMLButtonElement>('[data-fact-close]');
+  const desktop = window.matchMedia('(min-width: 768px)');
+
+  const isDismissed = () => document.documentElement.classList.contains('facts-dismissed');
+
+  function setPadding() {
+    if (!card) return;
+    const fixed = desktop.matches && card.classList.contains('is-shown') && !isDismissed();
+    document.body.style.paddingBottom = fixed ? `${card.offsetHeight + 40}px` : '';
+  }
+
+  function show() {
+    if (!card || isDismissed() || card.classList.contains('is-shown')) return;
+    card.classList.add('is-shown');
+    setPadding();
+  }
+
+  function dismiss() {
+    if (!card) return;
+    const hadFocus = card.contains(document.activeElement);
+    document.documentElement.classList.add('facts-dismissed');
+    try { sessionStorage.setItem(KEY, '1'); } catch { /* storage blocked: dismiss for this page only */ }
+    setPadding();
+    if (hadFocus) document.getElementById('main')?.focus({ preventScroll: true });
+    window.removeEventListener('scroll', onScroll);
+  }
+
+  function onScroll() {
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    const threshold = Math.min(320, Math.max(0, max) * 0.35);
+    if (window.scrollY >= threshold) {
+      show();
+      window.removeEventListener('scroll', onScroll);
+    }
+  }
+
+  if (card && close && !isDismissed()) {
+    close.addEventListener('click', dismiss);
+    card.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') { e.preventDefault(); dismiss(); }
+    });
+    // If a keyboard user tabs into the card before it has appeared, show it.
+    card.addEventListener('focusin', show);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', setPadding, { passive: true });
+    desktop.addEventListener('change', setPadding);
+    // Short pages that barely scroll: show straight away.
+    if (document.documentElement.scrollHeight - window.innerHeight < 120) show();
+    else onScroll();
+  }
+</script>

@@ -15,5 +15,10 @@ export default defineConfig({
   integrations: [
     sitemap({ filter: (page) => !page.includes('/_directions') }),
   ],
-  vite: { plugins: [tailwindcss()] },
+  vite: {
+    plugins: [tailwindcss()],
+    // Inline (empty) PostCSS config so Vite doesn't pick up a stray config
+    // from a parent folder. Tailwind v4 runs through its Vite plugin instead.
+    css: { postcss: { plugins: [] } },
+  },
 });

@@ -1,3 +1,83 @@
 ---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ProfileCard from '../components/ProfileCard.astro';
+import Stats from '../components/Stats.astro';
+import SkillCards from '../components/SkillCards.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import ProjectRow from '../components/ProjectRow.astro';
+import Icon from '../components/Icon.astro';
+import { site } from '../data/site';
+
+const featured = (await getCollection('projects', (p) => p.data.featured)).sort((a, b) => a.data.order - b.data.order);
 ---
-<html lang="en"><head><meta charset="utf-8" /><title>Saundarya Subramaniam</title></head><body><h1>Saundarya Subramaniam</h1></body></html>
+<BaseLayout ogType="profile">
+  <div class="container-page grid gap-12 pt-10 sm:pt-14 lg:grid-cols-[22rem_1fr] lg:gap-16">
+    <div class="lg:sticky lg:top-28 lg:self-start">
+      <ProfileCard />
+    </div>
+
+    <div class="min-w-0 space-y-24">
+      <section aria-labelledby="intro-heading" class="@container">
+        <p id="intro-heading" class="display display-fit">
+          <span class="block">AI + Full-stack</span>
+          <span class="second block">Developer</span>
+        </p>
+        <p class="mt-6 max-w-xl text-lg leading-relaxed text-muted">{site.education}</p>
+        <div class="mt-10"><Stats /></div>
+        <div class="mt-12"><SkillCards /></div>
+      </section>
+
+      <section aria-labelledby="work-heading">
+        <SectionHeading id="work-heading" first="Featured" second="Work" />
+        <ul class="mt-10 space-y-2">
+          {featured.map((p) => (
+            <ProjectRow
+              href={`/projects/${p.id}`}
+              title={p.data.title}
+              summary={p.data.summary}
+              meta={p.data.period}
+              icon={p.data.icon}
+              accent={p.data.accent}
+              image={p.data.thumbnail}
+            />
+          ))}
+        </ul>
+        <p class="mt-8" data-reveal>
+          <a href="/projects" class="inline-flex items-center gap-2 font-semibold text-orange hover:text-ink">
+            All projects <Icon name="arrow-right" size={18} />
+          </a>
+        </p>
+      </section>
+
+      <section aria-labelledby="contact-heading">
+        <SectionHeading id="contact-heading" first="Let's" second="Talk" />
+        <p class="mt-6 max-w-xl text-lg text-muted" data-reveal>
+          Email is the quickest way to reach me. My resume is on the contact page.
+        </p>
+        <ul class="mt-8 flex flex-wrap gap-3" data-reveal>
+          <li>
+            <a href={`mailto:${site.email}`} class="inline-flex min-h-12 items-center gap-2 rounded-2xl bg-lime px-5 font-semibold text-bg transition-transform motion-safe:hover:-translate-y-0.5">
+              <Icon name="mail" size={18} /> Email me
+            </a>
+          </li>
+          <li>
+            <a href={site.linkedin} rel="me" class="inline-flex min-h-12 items-center gap-2 rounded-2xl border border-line px-5 font-semibold hover:border-ink">
+              <Icon name="linkedin" size={18} /> LinkedIn
+            </a>
+          </li>
+          <li>
+            <a href={site.github} rel="me" class="inline-flex min-h-12 items-center gap-2 rounded-2xl border border-line px-5 font-semibold hover:border-ink">
+              <Icon name="github" size={18} /> GitHub
+            </a>
+          </li>
+          <li>
+            <a href="/contact" class="inline-flex min-h-12 items-center gap-2 rounded-2xl border border-line px-5 font-semibold hover:border-ink">
+              <Icon name="download" size={18} /> Resume
+            </a>
+          </li>
+        </ul>
+      </section>
+    </div>
+  </div>
+</BaseLayout>

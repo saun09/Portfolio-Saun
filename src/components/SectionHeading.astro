@@ -1,0 +1,16 @@
+---
+/** Huge two-word stacked heading: first word white, second muted. */
+interface Props {
+  first: string;
+  second: string;
+  as?: 'h1' | 'h2';
+  id?: string;
+  class?: string;
+  reveal?: boolean; // set false for above-the-fold headings (keeps LCP fast)
+}
+const { first, second, as: Tag = 'h2', id, class: className = '', reveal = true } = Astro.props;
+---
+<Tag id={id} class:list={['display', className]} data-reveal={reveal ? '' : undefined}>
+  <span class="block">{first}</span>
+  <span class="second block">{second}</span>
+</Tag>

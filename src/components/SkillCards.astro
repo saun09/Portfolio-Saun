@@ -1,0 +1,44 @@
+---
+import Icon from './Icon.astro';
+const cards = [
+  {
+    title: 'AI and ML',
+    line: 'Health assistant, test-strip reading, voice agents, CNN research',
+    href: '/research',
+    cta: 'See research',
+    icon: 'sparkles',
+    cls: 'bg-orange',
+  },
+  {
+    title: 'Full-stack and mobile',
+    line: 'Rove Health app, Xelly, Procure-OS',
+    href: '/projects',
+    cta: 'See projects',
+    icon: 'layers',
+    cls: 'bg-lime',
+  },
+];
+---
+<div class="grid gap-4 sm:grid-cols-2" data-reveal>
+  {cards.map((c) => (
+    <a
+      href={c.href}
+      class:list={['group relative flex min-h-52 flex-col justify-between overflow-hidden rounded-3xl p-6 text-bg transition-transform motion-safe:hover:-translate-y-1', c.cls]}
+    >
+      <svg aria-hidden="true" class="pointer-events-none absolute -right-10 -top-10 h-48 w-48 opacity-25" viewBox="0 0 200 200" fill="none">
+        <path d="M10 150 Q 60 20 110 110 T 210 60" stroke="currentColor" stroke-width="10" stroke-linecap="round" />
+      </svg>
+      <Icon name={c.icon} size={30} class="relative" />
+      <div class="relative mt-10">
+        <h3 class="text-2xl font-bold uppercase leading-tight tracking-tight">{c.title}</h3>
+        <p class="mt-2 text-sm font-medium leading-snug">{c.line}</p>
+        <span class="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold">
+          {c.cta}
+          <span class="flex h-7 w-7 items-center justify-center rounded-lg border-2 border-current transition-transform group-hover:translate-x-1">
+            <Icon name="arrow-right" size={16} />
+          </span>
+        </span>
+      </div>
+    </a>
+  ))}
+</div>

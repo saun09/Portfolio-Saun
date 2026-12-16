@@ -1,0 +1,26 @@
+---
+/** Square project thumbnail: a real image if provided, otherwise a generated colour tile with an icon. */
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import Icon from './Icon.astro';
+interface Props {
+  icon: string;
+  accent: 'orange' | 'lime' | 'paper';
+  image?: ImageMetadata;
+  alt?: string;
+  size?: 'sm' | 'lg';
+}
+const { icon, accent, image, alt = '', size = 'sm' } = Astro.props;
+const box = size === 'lg' ? 'h-24 w-24 sm:h-28 sm:w-28 rounded-3xl' : 'h-20 w-20 sm:h-24 sm:w-24 rounded-2xl';
+const bg = { orange: 'bg-orange', lime: 'bg-lime', paper: 'bg-paper' }[accent];
+---
+{image ? (
+  <Image src={image} alt={alt} width={192} height={192} class:list={[box, 'shrink-0 object-cover']} />
+) : (
+  <span aria-hidden="true" class:list={[box, bg, 'relative flex shrink-0 items-center justify-center overflow-hidden text-bg']}>
+    <svg class="absolute inset-0 h-full w-full opacity-20" viewBox="0 0 100 100" fill="none">
+      <circle cx="100" cy="100" r="62" stroke="currentColor" stroke-width="2.5" stroke-dasharray="6 5" />
+    </svg>
+    <Icon name={icon} size={size === 'lg' ? 40 : 34} strokeWidth={1.75} class="relative" />
+  </span>
+)}

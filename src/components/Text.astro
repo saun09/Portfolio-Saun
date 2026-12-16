@@ -1,0 +1,13 @@
+---
+/**
+ * Renders a content string. Anything from "TODO" onwards is treated as a
+ * content gap: shown as a marker in dev, dropped in production.
+ */
+import Todo from './Todo.astro';
+interface Props { text: string }
+const { text } = Astro.props;
+const i = text.indexOf('TODO');
+const before = i === -1 ? text : text.slice(0, i).trimEnd();
+const note = i === -1 ? undefined : text.slice(i + 4).replace(/^[:\s]+/, '');
+---
+{before}{i !== -1 && <> <Todo note={note || undefined} /></>}

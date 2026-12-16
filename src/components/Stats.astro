@@ -1,0 +1,11 @@
+---
+import { stats } from '../data/site';
+---
+<dl class="grid grid-cols-3 items-end gap-3 sm:gap-6" data-reveal>
+  {stats.map((s) => (
+    <div class="flex flex-col-reverse">
+      <dt class="mt-1 min-h-[2.5em] text-[0.7rem] font-medium uppercase leading-snug tracking-wide text-muted sm:text-xs">{s.label}</dt>
+      <dd class="text-4xl font-bold tracking-tight sm:text-6xl">{s.value}</dd>
+    </div>
+  ))}
+</dl>

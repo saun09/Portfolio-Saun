@@ -11,7 +11,7 @@ summary: An offline-first edge AI system for youth fitness and health-risk scree
 contribution: I designed the posture and sit-up validation module, and evaluated whether the system was feasible to deploy with 30 participants aged 18 to 25.
 links: []
 project: ai-thlete-health
-order: 1
+order: 2
 fact: ai-thlete-health
 ---
 

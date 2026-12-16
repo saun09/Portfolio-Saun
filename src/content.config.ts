@@ -55,9 +55,9 @@ const research = defineCollection({
   schema: z.object({
     title: z.string(),
     shortTitle: z.string(),
-    status: z.enum(['published', 'in-press']),
+    status: z.enum(['published', 'in-press', 'under-review']),
     venue: z.string(),
-    publisher: z.string(),
+    publisher: z.string().optional(),
     year: z.number(),
     authors: z.array(z.string()),
     authorsNote: z.string().optional(),

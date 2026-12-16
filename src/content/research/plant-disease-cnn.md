@@ -11,7 +11,7 @@ contribution: I’m the first author. I compared the custom CNN with the four pr
 links:
   - label: ACM Digital Library
     url: https://dl.acm.org/doi/10.1145/3793449.3793487
-order: 2
+order: 3
 fact: plant-disease
 ---
 

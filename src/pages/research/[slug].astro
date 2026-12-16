@@ -3,6 +3,8 @@ import { getCollection, render, type CollectionEntry } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Prose from '../../components/Prose.astro';
 import AuthorList from '../../components/AuthorList.astro';
+import Todo from '../../components/Todo.astro';
+import { statusLong, statusColour, venueLine, isTodo } from '../../data/research';
 import Text from '../../components/Text.astro';
 import Icon from '../../components/Icon.astro';
 
@@ -15,10 +17,9 @@ const { paper } = Astro.props;
 const d = paper.data;
 const { Content } = await render(paper);
 const links = [...d.links, ...(d.project ? [{ label: 'See the project', url: `/projects/${d.project}` }] : [])];
-const statusText = { published: 'Published', 'in-press': 'Accepted, in press' } as const;
 const hasBody = Boolean(paper.body?.trim());
 ---
-<BaseLayout title={d.shortTitle} description={`${d.title}. ${d.venue}, ${d.publisher}.`} fact={d.fact} ogType="article">
+<BaseLayout title={d.shortTitle} description={`${d.title}. ${venueLine(d.venue, d.publisher)}.`} fact={d.fact} ogType="article">
   <article class="container-page">
     <p class="pt-10 sm:pt-14">
       <a href="/research" class="inline-flex min-h-11 items-center gap-2 text-base font-medium text-muted hover:text-ink">
@@ -28,11 +29,11 @@ const hasBody = Boolean(paper.body?.trim());
 
     <header class="mt-6 max-w-5xl">
       <p class="text-lg text-muted">
-        <span class:list={['font-semibold', d.status === 'published' ? 'text-lime' : 'text-orange']}>{statusText[d.status]}</span>
-        <span aria-hidden="true"> · </span>{d.venue}, {d.publisher}
+        <span class:list={['font-semibold', statusColour[d.status]]}>{statusLong[d.status]}</span>
+        <span aria-hidden="true"> · </span>{venueLine(d.venue, d.publisher)}
       </p>
       <h1 class="mt-4 text-3xl font-bold leading-tight tracking-tight sm:text-5xl xl:text-6xl">{d.title}</h1>
-      <AuthorList authors={d.authors} self={d.selfName} class="mt-6 text-xl leading-relaxed text-muted" />
+      {isTodo(d.authors) ? <p class="mt-6"><Todo note="add the author list" /></p> : <AuthorList authors={d.authors} self={d.selfName} class="mt-6 text-xl leading-relaxed text-muted" />}
       {d.authorsNote && <p class="mt-2 text-base text-muted"><Text text={d.authorsNote} /></p>}
     </header>
 
@@ -41,9 +42,15 @@ const hasBody = Boolean(paper.body?.trim());
         <h2 id="about-h" class="text-2xl font-bold tracking-tight">About the paper</h2>
         <p class="mt-4 text-xl leading-relaxed text-[#ebe7e3]">{d.summary}</p>
       </section>
-      <section aria-labelledby="part-h" data-reveal>
-        <h2 id="part-h" class="text-2xl font-bold tracking-tight">My part</h2>
-        <p class="mt-4 text-xl leading-relaxed text-[#ebe7e3]">{d.contribution}</p>
+      <section aria-labelledby={isTodo(d.contribution) ? undefined : 'part-h'} data-reveal>
+        {isTodo(d.contribution) ? (
+          <Todo note="describe your part in this paper" />
+        ) : (
+          <>
+            <h2 id="part-h" class="text-2xl font-bold tracking-tight">My part</h2>
+            <p class="mt-4 text-xl leading-relaxed text-[#ebe7e3]">{d.contribution}</p>
+          </>
+        )}
         {links.length > 0 && (
           <p class="mt-6 flex flex-wrap gap-x-8 gap-y-3 text-lg font-semibold">
             {links.map((l) => {

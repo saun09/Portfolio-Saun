@@ -26,7 +26,7 @@ gallery:
     caption: "Why the Random Forest is in production: best 4-item accuracy and exact per-prediction explanations."
   - src: ../../assets/research/financial-risk-profiling/test-performance-table.png
     alt: "Held-out test performance table (347 training, 87 test rows) for Random Forest, Gradient Boosting and MLP at 7 and 4 items: accuracy, balanced accuracy, macro and weighted F1, Cohen's kappa, within one tier (100% for all) and macro ROC-AUC."
-    caption: "Held-out test results for all three models. Every model places 100% of predictions within one tier."
+    caption: "Held-out test results. Random Forest was chosen over the higher-scoring seven-item MLP because in full mode the tier comes from a deterministic formula, so the MLP’s accuracy would not change any user’s tier, while it would cost exact explanations. With 87 test rows, differences of a few points are within noise."
   - src: ../../assets/research/financial-risk-profiling/tier-distribution.png
     alt: "Bar chart of 434 respondents by risk tier, split into train and test: T1 49, T2 132, T3 135, T4 93, T5 25."
     caption: "How the 434 respondents spread across the five risk tiers, with a stratified 80/20 train/test split."

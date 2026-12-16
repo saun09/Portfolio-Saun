@@ -116,4 +116,33 @@ export const stickerFacts: Record<string, StickerSet> = {
       },
     ],
   },
+  xelly: {
+    topic: 'Messy data and data mining',
+    facts: [
+      {
+        value: '45%',
+        text: 'of a data professional’s time goes into getting data ready (loading and cleaning), in Anaconda’s 2020 survey.',
+        tone: 'lime',
+        source: { label: 'Anaconda, 2020', url: 'https://www.anaconda.com/resources/whitepapers/state-of-data-science-2020' },
+      },
+      {
+        value: '$12.9M',
+        text: 'is what poor data quality costs an organisation each year on average, according to Gartner.',
+        tone: 'violet',
+        source: { label: 'IBM, citing Gartner', url: 'https://www.ibm.com/think/topics/data-quality' },
+      },
+      {
+        value: '27',
+        text: 'human genes were renamed so Excel would stop turning them into dates. MARCH1 is now MARCHF1.',
+        tone: 'cyan',
+        source: { label: 'Engadget, 2020', url: 'https://www.engadget.com/scientists-rename-genes-due-to-excel-151748790.html' },
+      },
+      {
+        value: '15,841',
+        text: 'Covid cases in England went unreported for a week in 2020, reportedly because a spreadsheet hit its size limit.',
+        tone: 'pink',
+        source: { label: 'Engadget, 2020', url: 'https://www.engadget.com/microsoft-excel-england-covid-19-delay-114634846.html' },
+      },
+    ],
+  },
 };

@@ -26,6 +26,15 @@ featured: true
 order: 1
 icon: heart-pulse
 accent: orange
+thumbnail: ../../assets/projects/rove-health/landing.png
+thumbnailAlt: Rove Health app
+thumbnailPosition: 68% 50%
+cover: ../../assets/projects/rove-health/landing.png
+coverAlt: "Rove's website: the headline 'Your cycle is more than your period.' beside a phone showing the cycle calendar, a 'Day 8, Follicular' badge and an 'Ask Ro: What should I eat today?' chat prompt."
+gallery:
+  - src: ../../assets/projects/rove-health/tracker.png
+    alt: "The cycle tracker calendar for February 2026. A tooltip on the 24th lists logged body signals, inner weather, exercise and hydration, with a legend for menstrual, follicular, ovulatory and luteal phases and the fertile window."
+    caption: The cycle tracker, with logged data shown for each day.
 fact: rove-health
 ---
 

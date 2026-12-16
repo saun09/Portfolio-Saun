@@ -6,8 +6,9 @@ venue: International Conference on Computational Intelligence in Data Science 20
 year: 2026
 authors: [TODO]
 summary: An India-focused framework that recommends the lower of a person’s risk tolerance and their financial capacity, judged by emergency savings, EMI burden, income stability and insurance. Every recommendation can be inspected through SHAP explanations and rule replay.
-contribution: TODO
+contribution: The paper comes out of my final-year project, a personal finance planning app for India. I built its risk profile workflow and made the survey behind it, informed by conversations with financial advisors.
 links: []
+project: finance-app
 order: 1
 ---
 

@@ -8,6 +8,7 @@ import LinkList from '../../components/LinkList.astro';
 import Prose from '../../components/Prose.astro';
 import Text from '../../components/Text.astro';
 import Thumb from '../../components/Thumb.astro';
+import { Image } from 'astro:assets';
 import Todo from '../../components/Todo.astro';
 import Icon from '../../components/Icon.astro';
 
@@ -30,7 +31,7 @@ const links = [...d.links, ...(research ? [{ label: `Read about the paper`, url:
       </a>
     </p>
     <header class="mt-4 flex flex-col gap-6 sm:flex-row sm:items-center">
-      <Thumb icon={d.icon} accent={d.accent} image={d.thumbnail} alt={d.thumbnailAlt} size="lg" />
+      {!d.cover && <Thumb icon={d.icon} accent={d.accent} image={d.thumbnail} position={d.thumbnailPosition} size="lg" />}
       <div class="min-w-0">
         <h1 class="break-words text-4xl font-extrabold uppercase leading-[0.95] tracking-tight sm:text-6xl xl:text-7xl">{d.title}</h1>
         <p class="mt-3 max-w-3xl text-lg text-muted">{d.summary}</p>
@@ -38,11 +39,44 @@ const links = [...d.links, ...(research ? [{ label: `Read about the paper`, url:
       </div>
     </header>
 
+    {d.cover && (
+      <figure class="mt-10" style={`max-width: ${d.cover.width}px`}>
+        <Image
+          src={d.cover}
+          alt={d.coverAlt ?? ''}
+          widths={[640, 960, 1280, 1600, 1920]}
+          sizes="(min-width: 1536px) 1440px, calc(100vw - 2rem)"
+          loading="eager"
+          fetchpriority="high"
+          class="w-full rounded-3xl bg-paper ring-1 ring-line"
+        />
+      </figure>
+    )}
+
     <div class="mt-12 grid gap-x-16 lg:grid-cols-[minmax(0,1fr)_minmax(18rem,24rem)] xl:gap-x-24">
       <div class="min-w-0 max-w-4xl">
         <DetailSection label="Problem"><p class="leading-relaxed"><Text text={d.problem} /></p></DetailSection>
         <DetailSection label="My role"><BulletList items={d.role} /></DetailSection>
-        <DetailSection label="Approach"><Prose><Content /></Prose></DetailSection>
+        <DetailSection label="Approach"><Prose size="lg"><Content /></Prose></DetailSection>
+        {d.gallery.length > 0 && (
+          <DetailSection label={d.gallery.length === 1 ? 'Photo' : 'Screens'}>
+            <div class="space-y-12">
+              {d.gallery.map((g) => (
+                <figure class:list={[g.size === 'narrow' ? 'max-w-sm' : 'w-full']} data-reveal>
+                  <Image
+                    src={g.src}
+                    alt={g.alt}
+                    widths={g.size === 'narrow' ? [360, 540, 720] : [640, 960, 1280, 1600]}
+                    sizes={g.size === 'narrow' ? '384px' : '(min-width: 1280px) 900px, calc(100vw - 2rem)'}
+                    loading="lazy"
+                    class="w-full rounded-2xl bg-paper ring-1 ring-line"
+                  />
+                  {g.caption && <figcaption class="mt-4 text-base leading-relaxed text-muted">{g.caption}</figcaption>}
+                </figure>
+              ))}
+            </div>
+          </DetailSection>
+        )}
       </div>
       <aside aria-label="Project facts" class="min-w-0 lg:sticky lg:top-28 lg:self-start">
         <DetailSection label="Result" stacked>

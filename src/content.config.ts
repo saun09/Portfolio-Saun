@@ -48,6 +48,21 @@ const projects = defineCollection({
       accent: z.enum(['orange', 'lime', 'paper']).default('orange'),
       thumbnail: image().optional(),
       thumbnailAlt: z.string().optional(),
+      thumbnailPosition: z.string().default('center'), // CSS object-position for the square crop
+      // Large image under the page title.
+      cover: image().optional(),
+      coverAlt: z.string().optional(),
+      // Screenshots / photos shown after the approach. `narrow` suits phone screens.
+      gallery: z
+        .array(
+          z.object({
+            src: image(),
+            alt: z.string(),
+            caption: z.string().optional(),
+            size: z.enum(['wide', 'narrow']).default('wide'),
+          }),
+        )
+        .default([]),
       fact: z.enum(factIds).optional(),
     }),
 });

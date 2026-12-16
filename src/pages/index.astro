@@ -40,6 +40,7 @@ const featured = (await getCollection('projects', (p) => p.data.featured)).sort(
               icon={p.data.icon}
               accent={p.data.accent}
               image={p.data.thumbnail}
+              imagePosition={p.data.thumbnailPosition}
             />
           ))}
         </ul>

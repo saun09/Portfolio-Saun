@@ -1,15 +1,20 @@
 ---
 title: Procure-OS
-summary: Bilingual voice agent that calls suppliers with live order data and escalates critical delays.
+summary: A Hinglish voice agent that calls suppliers about live orders, logs their answers and escalates real delays.
 period: Dec 2025
-context: ElevenLabs Worldwide Hackathon, Mumbai edition (team project)
-problem: Calling suppliers about live orders, in English or Hindi, and alerting teams to critical delays. TODO add the problem in your own words if you want more context.
+context: ElevenLabs Worldwide Hackathon, Mumbai. Built with Romil Lodaya, Minav Karia and Rahil Kothari
+problem: Procurement teams in construction and manufacturing spend a lot of time calling suppliers to ask where an order is. Procure-OS makes that call for them.
 role:
-  - Connected the ElevenLabs voice agent to the n8n workflow.
-  - Wrote the custom prompt for the ElevenLabs agent.
+  - Designed the prompts for the voice agent.
+  - Built the n8n workflows behind it.
+  - Presented Procure-OS as a speaker at the first Mumbai n8n Community Meetup, hosted by the Mumbai n8n chapter.
 stack:
-  - ElevenLabs
+  - React (Vite)
+  - Tailwind CSS
+  - ElevenLabs Conversational AI
+  - ElevenLabs React SDK
   - n8n
+  - Google Sheets
 results:
   - 1st Prize at the Mumbai edition of the ElevenLabs Worldwide Hackathon (30+ cities).
   - n8n track prize and Blackbox.ai track prize.
@@ -20,8 +25,17 @@ featured: true
 order: 2
 icon: phone-call
 accent: lime
+thumbnail: ../../assets/projects/procure-os/dashboard.jpg
+thumbnailAlt: Procure-OS dashboard
+thumbnailPosition: 30% 50%
+cover: ../../assets/projects/procure-os/dashboard.jpg
+coverAlt: "The Procure-OS dashboard: a queue of suppliers on the left and, on the right, the selected order for Balaji Steel & Cement (TMT bars, cement and river sand) with a Start call button."
+gallery:
+  - src: ../../assets/projects/procure-os/hackathon-stage.jpg
+    alt: The Procure-OS team with the event hosts on stage at the ElevenLabs Worldwide Hackathon in Mumbai, in front of the event screen.
+    caption: On stage at the ElevenLabs Worldwide Hackathon, Mumbai.
 ---
 
-Procure-OS is an autonomous, voice-based procurement agent. The system injects live order context directly into a conversational AI agent. The agent negotiates with suppliers in English and Hindi, validates their responses, escalates critical risks through n8n workflows, and writes confirmed outcomes back to a central system.
+From a React dashboard you pick a supplier, and the order details are sent straight into an ElevenLabs voice agent as session variables, so the agent starts the call already knowing what was ordered. It speaks Hinglish, asks for a delivery date, checks the reason it is given for any delay, and reads back what it is about to log before writing it to a Google Sheet that stands in for the company’s ERP.
 
-The team built it in a few intense hours, exploring what voice-first, agentic AI systems can look like in real-world workflows.
+Most of the work was in the parts around the voice. An n8n workflow calculates how many days late an order is and routes on the reason given, so a delay caused by rain is logged while something like a truck breakdown triggers an escalation email. The agent prompt also had to cope with orders of one to three items without asking for details it already had.

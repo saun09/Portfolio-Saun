@@ -19,6 +19,7 @@ const projects = (await getCollection('projects')).sort((a, b) => a.data.order -
           icon={p.data.icon}
           accent={p.data.accent}
           image={p.data.thumbnail}
+              imagePosition={p.data.thumbnailPosition}
           headingLevel="h2"
         />
       ))}

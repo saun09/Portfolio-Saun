@@ -10,13 +10,14 @@ interface Props {
   icon: string;
   accent: 'orange' | 'lime' | 'paper';
   image?: ImageMetadata;
+  imagePosition?: string;
   headingLevel?: 'h2' | 'h3';
 }
-const { href, title, summary, meta, icon, accent, image, headingLevel: H = 'h3' } = Astro.props;
+const { href, title, summary, meta, icon, accent, image, imagePosition, headingLevel: H = 'h3' } = Astro.props;
 ---
 <li data-reveal>
   <a href={href} class="group flex items-center gap-4 rounded-3xl p-2 transition-colors hover:bg-surface sm:gap-5 sm:p-3">
-    <Thumb icon={icon} accent={accent} image={image} />
+    <Thumb icon={icon} accent={accent} image={image} position={imagePosition} />
     <div class="min-w-0 flex-1">
       <H class="text-lg font-semibold leading-snug sm:text-xl">{title}</H>
       <p class="mt-1 text-sm leading-snug text-muted">{summary}</p>

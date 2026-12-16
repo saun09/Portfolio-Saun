@@ -17,7 +17,7 @@ results:
 links: []
 research: ai-thlete-health
 featured: true
-order: 3
+order: 4
 icon: activity
 accent: paper
 fact: ai-thlete-health

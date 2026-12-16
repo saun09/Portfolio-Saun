@@ -2,6 +2,7 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
+import todoReport from './scripts/todo-report.mjs';
 
 // TODO(domain): replace with your custom domain once you have one.
 // This is used for canonical URLs, Open Graph tags and the sitemap.
@@ -13,7 +14,8 @@ export default defineConfig({
   trailingSlash: 'never',
   build: { format: 'file' },
   integrations: [
-    sitemap({ filter: (page) => !page.includes('/_directions') }),
+    sitemap({ filter: (page) => !/\/(404|__frame)/.test(page) }),
+    todoReport(),
   ],
   vite: {
     plugins: [tailwindcss()],

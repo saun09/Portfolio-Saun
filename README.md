@@ -153,9 +153,9 @@ The swirl that follows the cursor is a small WebGL2 fluid simulation in `src/scr
 
 First time:
 
-1. Create an empty GitHub repo (e.g. `saun09/portfolio`) and push:
+1. The repo is [saun09/Portfolio-Saun](https://github.com/saun09/Portfolio-Saun). To push from a fresh clone or another machine:
    ```
-   git remote add origin https://github.com/saun09/portfolio.git
+   git remote add origin https://github.com/saun09/Portfolio-Saun.git
    git push -u origin main
    ```
 2. On [vercel.com](https://vercel.com), choose **Add New → Project**, import the repo, and keep the detected settings (they come from `vercel.json`). Deploy.

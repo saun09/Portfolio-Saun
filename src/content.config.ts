@@ -61,8 +61,9 @@ const research = defineCollection({
     year: z.number(),
     authors: z.array(z.string()),
     authorsNote: z.string().optional(),
-    contribution: z.array(z.string()),
-    highlights: z.array(z.string()).default([]),
+    summary: z.string(), // 1–3 sentences of prose, shown on /research
+    contribution: z.string(), // your part, as prose
+    selfName: z.string().default('Saundarya Subramaniam'), // bolded in the author list
     links: z.array(link).default([]),
     project: z.string().optional(), // slug in the projects collection
     order: z.number(),

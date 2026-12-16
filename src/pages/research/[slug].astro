@@ -1,11 +1,8 @@
 ---
 import { getCollection, render, type CollectionEntry } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import DetailSection from '../../components/DetailSection.astro';
-import BulletList from '../../components/BulletList.astro';
-import LinkList from '../../components/LinkList.astro';
 import Prose from '../../components/Prose.astro';
-import StatusBadge from '../../components/StatusBadge.astro';
+import AuthorList from '../../components/AuthorList.astro';
 import Text from '../../components/Text.astro';
 import Icon from '../../components/Icon.astro';
 
@@ -18,35 +15,59 @@ const { paper } = Astro.props;
 const d = paper.data;
 const { Content } = await render(paper);
 const links = [...d.links, ...(d.project ? [{ label: 'See the project', url: `/projects/${d.project}` }] : [])];
+const statusText = { published: 'Published', 'in-press': 'Accepted, in press' } as const;
+const hasBody = Boolean(paper.body?.trim());
 ---
 <BaseLayout title={d.shortTitle} description={`${d.title}. ${d.venue}, ${d.publisher}.`} fact={d.fact} ogType="article">
   <article class="container-page">
     <p class="pt-10 sm:pt-14">
-      <a href="/research" class="inline-flex min-h-11 items-center gap-2 text-sm font-medium text-muted hover:text-ink">
-        <Icon name="arrow-left" size={16} /> All research
+      <a href="/research" class="inline-flex min-h-11 items-center gap-2 text-base font-medium text-muted hover:text-ink">
+        <Icon name="arrow-left" size={18} /> All research
       </a>
     </p>
-    <header class="mt-4">
-      <div class="flex flex-wrap items-center gap-3">
-        <StatusBadge status={d.status} />
-        <span class="text-sm text-muted">{d.venue} · {d.publisher}</span>
-      </div>
-      <h1 class="mt-5 max-w-5xl text-3xl font-bold leading-tight tracking-tight sm:text-5xl">{d.title}</h1>
+
+    <header class="mt-6 max-w-5xl">
+      <p class="text-lg text-muted">
+        <span class:list={['font-semibold', d.status === 'published' ? 'text-lime' : 'text-orange']}>{statusText[d.status]}</span>
+        <span aria-hidden="true"> · </span>{d.venue}, {d.publisher}
+      </p>
+      <h1 class="mt-4 text-3xl font-bold leading-tight tracking-tight sm:text-5xl xl:text-6xl">{d.title}</h1>
+      <AuthorList authors={d.authors} self={d.selfName} class="mt-6 text-xl leading-relaxed text-muted" />
+      {d.authorsNote && <p class="mt-2 text-base text-muted"><Text text={d.authorsNote} /></p>}
     </header>
 
-    <div class="mt-12 grid gap-x-16 lg:grid-cols-[minmax(0,1fr)_minmax(18rem,24rem)] xl:gap-x-24">
-      <div class="min-w-0 max-w-4xl">
-        <DetailSection label="My contribution"><BulletList items={d.contribution} /></DetailSection>
-        <DetailSection label={paper.body?.includes('## Abstract') ? 'Paper' : 'Summary'}><Prose><Content /></Prose></DetailSection>
-      </div>
-      <aside aria-label="Paper details" class="min-w-0 lg:sticky lg:top-28 lg:self-start">
-        <DetailSection label="Authors" stacked>
-          <p>{d.authors.join(', ')}</p>
-          {d.authorsNote && <p class="mt-2 text-sm text-muted"><Text text={d.authorsNote} /></p>}
-        </DetailSection>
-        {d.highlights.length > 0 && <DetailSection label="Highlights" stacked><BulletList items={d.highlights} marker="lime" /></DetailSection>}
-        {links.length > 0 && <DetailSection label="Links" stacked><LinkList links={links} /></DetailSection>}
-      </aside>
+    <div class="mt-14 max-w-3xl space-y-12 border-t border-line pt-12">
+      <section aria-labelledby="about-h" data-reveal>
+        <h2 id="about-h" class="text-2xl font-bold tracking-tight">About the paper</h2>
+        <p class="mt-4 text-xl leading-relaxed text-[#ebe7e3]">{d.summary}</p>
+      </section>
+      <section aria-labelledby="part-h" data-reveal>
+        <h2 id="part-h" class="text-2xl font-bold tracking-tight">My part</h2>
+        <p class="mt-4 text-xl leading-relaxed text-[#ebe7e3]">{d.contribution}</p>
+        {links.length > 0 && (
+          <p class="mt-6 flex flex-wrap gap-x-8 gap-y-3 text-lg font-semibold">
+            {links.map((l) => {
+              const external = /^https?:/.test(l.url);
+              return (
+                <a
+                  href={l.url}
+                  class:list={['link-u inline-flex items-center gap-1.5', external ? 'text-ink hover:text-lime' : 'text-orange hover:text-ink']}
+                  {...(external ? { target: '_blank', rel: 'noopener' } : {})}
+                >
+                  {external ? `Read it on the ${l.label}` : l.label}
+                  <Icon name={external ? 'arrow-up-right' : 'arrow-right'} size={18} />
+                  {external && <span class="sr-only">(opens in a new tab)</span>}
+                </a>
+              );
+            })}
+          </p>
+        )}
+      </section>
+      {hasBody && (
+        <section data-reveal>
+          <Prose size="lg"><Content /></Prose>
+        </section>
+      )}
     </div>
   </article>
 </BaseLayout>

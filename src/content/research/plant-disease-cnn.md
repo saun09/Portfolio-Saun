@@ -6,13 +6,8 @@ venue: ICIMMI 2025
 publisher: ACM
 year: 2025
 authors: [Saundarya Subramaniam, Shalini Majumdar, Shantanu Nadar, Kaustubh Rajendra Kulkarni]
-contribution:
-  - First author.
-  - Compared a custom CNN with four pre-trained models on 130,000+ plant images.
-highlights:
-  - "Best accuracy: 97.10% (EfficientNetB0)."
-  - Custom CNN reached 95.76%.
-  - Selected for oral presentation.
+summary: A comparison of a custom CNN against four pre-trained models (EfficientNetB0, ResNet101, InceptionV3 and MobileNetV2) for recognising plant diseases across more than 130,000 images. EfficientNetB0 came out on top at 97.10% validation accuracy, and our custom CNN reached 95.76%. The paper was selected for oral presentation.
+contribution: I’m the first author. I compared the custom CNN with the four pre-trained models on more than 130,000 plant images.
 links:
   - label: ACM Digital Library
     url: https://dl.acm.org/doi/10.1145/3793449.3793487

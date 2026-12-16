@@ -1,6 +1,13 @@
 ---
-/** Styled container for Markdown bodies. */
+/** Styled container for Markdown bodies. `size="lg"` for reading-heavy pages. */
+interface Props { size?: 'base' | 'lg' }
+const { size = 'base' } = Astro.props;
 ---
-<div class="prose prose-invert max-w-none [&>:first-child]:mt-0 prose-headings:font-semibold prose-headings:tracking-tight prose-h2:mt-8 prose-h2:text-xl prose-p:text-[#e9e5e1] prose-li:text-[#e9e5e1] prose-strong:text-ink prose-a:text-lime prose-code:text-lime prose-code:before:content-none prose-code:after:content-none">
+<div
+  class:list={[
+    'prose prose-invert max-w-none [&>:first-child]:mt-0 prose-headings:font-semibold prose-headings:tracking-tight prose-h2:mt-8 prose-p:text-[#e9e5e1] prose-li:text-[#e9e5e1] prose-strong:text-ink prose-a:text-lime prose-code:text-lime prose-code:before:content-none prose-code:after:content-none',
+    size === 'lg' ? 'prose-xl prose-h2:text-2xl' : 'prose-h2:text-xl',
+  ]}
+>
   <slot />
 </div>

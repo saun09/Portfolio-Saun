@@ -1,0 +1,10 @@
+---
+/** Author list with your own name emphasised, as on a publication list. */
+interface Props { authors: string[]; self: string; class?: string }
+const { authors, self, class: className = '' } = Astro.props;
+---
+<p class={className}>
+  {authors.map((a, i) => (
+    <>{i > 0 && ', '}{a === self ? <strong class="font-semibold text-ink">{a}</strong> : a}</>
+  ))}
+</p>

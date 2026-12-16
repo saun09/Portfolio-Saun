@@ -1,0 +1,23 @@
+---
+import Icon from './Icon.astro';
+interface Props { links: { label: string; url: string }[] }
+const { links } = Astro.props;
+---
+<ul class="flex flex-wrap gap-3">
+  {links.map((l) => {
+    const external = /^https?:/.test(l.url);
+    return (
+      <li>
+        <a
+          href={l.url}
+          class="inline-flex min-h-11 items-center gap-2 rounded-2xl bg-lime px-4 font-semibold text-bg transition-transform motion-safe:hover:-translate-y-0.5"
+          {...(external ? { target: '_blank', rel: 'noopener' } : {})}
+        >
+          {l.label}
+          <Icon name={external ? 'arrow-up-right' : 'arrow-right'} size={18} />
+          {external && <span class="sr-only">(opens in a new tab)</span>}
+        </a>
+      </li>
+    );
+  })}
+</ul>

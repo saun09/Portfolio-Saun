@@ -17,7 +17,7 @@
 import Icon from './Icon.astro';
 import type { Fact } from '../data/facts';
 interface Props { fact: Fact }
-const { fact } = Astro.props;
+const { fact } = Astro.props as Props;
 ---
 <div class="fact-slot container-page mt-16" data-fact-slot>
   <aside

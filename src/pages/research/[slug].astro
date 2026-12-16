@@ -1,0 +1,48 @@
+---
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import DetailSection from '../../components/DetailSection.astro';
+import BulletList from '../../components/BulletList.astro';
+import LinkList from '../../components/LinkList.astro';
+import Prose from '../../components/Prose.astro';
+import StatusBadge from '../../components/StatusBadge.astro';
+import Text from '../../components/Text.astro';
+import Icon from '../../components/Icon.astro';
+
+export async function getStaticPaths() {
+  const papers = await getCollection('research');
+  return papers.map((p) => ({ params: { slug: p.id }, props: { paper: p } }));
+}
+interface Props { paper: CollectionEntry<'research'> }
+const { paper } = Astro.props;
+const d = paper.data;
+const { Content } = await render(paper);
+const links = [...d.links, ...(d.project ? [{ label: 'See the project', url: `/projects/${d.project}` }] : [])];
+---
+<BaseLayout title={d.shortTitle} description={`${d.title}. ${d.venue}, ${d.publisher}.`} fact={d.fact} ogType="article">
+  <article class="container-page max-w-4xl">
+    <p class="pt-10 sm:pt-14">
+      <a href="/research" class="inline-flex min-h-11 items-center gap-2 text-sm font-medium text-muted hover:text-ink">
+        <Icon name="arrow-left" size={16} /> All research
+      </a>
+    </p>
+    <header class="mt-4">
+      <div class="flex flex-wrap items-center gap-3">
+        <StatusBadge status={d.status} />
+        <span class="text-sm text-muted">{d.venue} · {d.publisher}</span>
+      </div>
+      <h1 class="mt-5 text-3xl font-bold leading-tight tracking-tight sm:text-5xl">{d.title}</h1>
+    </header>
+
+    <div class="mt-12">
+      <DetailSection label="Authors">
+        <p>{d.authors.join(', ')}</p>
+        {d.authorsNote && <p class="mt-2 text-sm text-muted"><Text text={d.authorsNote} /></p>}
+      </DetailSection>
+      <DetailSection label="My contribution"><BulletList items={d.contribution} /></DetailSection>
+      {d.highlights.length > 0 && <DetailSection label="Highlights"><BulletList items={d.highlights} marker="lime" /></DetailSection>}
+      <DetailSection label={paper.body?.includes('## Abstract') ? 'Paper' : 'Summary'}><Prose><Content /></Prose></DetailSection>
+      {links.length > 0 && <DetailSection label="Links"><LinkList links={links} /></DetailSection>}
+    </div>
+  </article>
+</BaseLayout>

@@ -1,0 +1,79 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import Icon from '../components/Icon.astro';
+import { site } from '../data/site';
+
+const rows = [
+  { label: 'Email', value: site.email, href: `mailto:${site.email}`, icon: 'mail', external: false },
+  { label: 'LinkedIn', value: 'in/saundarya-subramaniam', href: site.linkedin, icon: 'linkedin', external: true },
+  { label: 'GitHub', value: 'github.com/saun09', href: site.github, icon: 'github', external: true },
+];
+---
+<BaseLayout title="Contact" description="Contact Saundarya Subramaniam by email or LinkedIn, see her GitHub, or download her resume.">
+  <div class="container-page max-w-4xl">
+    <PageHeader first="Get in" second="Touch" intro="Email is the quickest way to reach me." />
+
+    <ul class="mt-12 space-y-3">
+      {rows.map((r) => (
+        <li class="flex items-center gap-3 rounded-3xl border border-line bg-surface p-3 pr-4 sm:p-4" data-reveal>
+          <span aria-hidden="true" class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-surface-2 text-orange">
+            <Icon name={r.icon} size={22} />
+          </span>
+          <div class="min-w-0 flex-1">
+            <p class="eyebrow">{r.label}</p>
+            <a
+              href={r.href}
+              class="link-u block break-all font-semibold sm:text-lg"
+              {...(r.external ? { target: '_blank', rel: 'me noopener' } : {})}
+            >
+              {r.value}{r.external && <span class="sr-only"> (opens in a new tab)</span>}
+            </a>
+          </div>
+          {r.label === 'Email' && (
+            <button
+              type="button"
+              data-copy={site.email}
+              class="flex h-11 shrink-0 items-center gap-2 rounded-xl border border-line px-3 text-sm font-medium text-muted hover:border-ink hover:text-ink"
+            >
+              <Icon name="copy" size={16} />
+              <span data-copy-label>Copy</span>
+            </button>
+          )}
+        </li>
+      ))}
+    </ul>
+    <p class="sr-only" role="status" aria-live="polite" data-copy-status></p>
+
+    <section aria-labelledby="resume-h" class="mt-12 rounded-3xl bg-lime p-6 text-bg sm:p-8" data-reveal>
+      <h2 id="resume-h" class="text-2xl font-bold uppercase tracking-tight">Resume</h2>
+      <p class="mt-2 font-medium">One page: education, experience, research, awards and activities.</p>
+      <div class="mt-5 flex flex-wrap gap-3">
+        <a href={site.resumePdf} download class="inline-flex min-h-12 items-center gap-2 rounded-2xl bg-bg px-5 font-semibold text-ink">
+          <Icon name="download" size={18} /> Download PDF
+        </a>
+        <a href="/resume" class="inline-flex min-h-12 items-center gap-2 rounded-2xl border-2 border-bg px-5 font-semibold">
+          <Icon name="file-text" size={18} /> View on the web
+        </a>
+      </div>
+    </section>
+  </div>
+</BaseLayout>
+
+<script>
+  const status = document.querySelector<HTMLElement>('[data-copy-status]');
+  document.querySelectorAll<HTMLButtonElement>('[data-copy]').forEach((btn) => {
+    if (!navigator.clipboard) { btn.hidden = true; return; }
+    const label = btn.querySelector<HTMLElement>('[data-copy-label]');
+    btn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(btn.dataset.copy ?? '');
+        if (label) label.textContent = 'Copied';
+        if (status) status.textContent = 'Email address copied to clipboard.';
+        setTimeout(() => { if (label) label.textContent = 'Copy'; }, 2000);
+      } catch {
+        if (status) status.textContent = 'Could not copy. Please select the address instead.';
+      }
+    });
+  });
+</script>

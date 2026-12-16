@@ -1,0 +1,51 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import BulletList from '../components/BulletList.astro';
+import Prose from '../components/Prose.astro';
+import Icon from '../components/Icon.astro';
+
+const jobs = (await getCollection('experience')).sort((a, b) => a.data.order - b.data.order);
+const projects = await getCollection('projects');
+const projectTitle = (slug: string) => projects.find((p) => p.id === slug)?.data.title ?? slug;
+const rendered = await Promise.all(jobs.map(async (j) => ({ job: j, Content: (await render(j)).Content })));
+---
+<BaseLayout
+  title="Experience"
+  description="Saundarya Subramaniam’s work experience: Full-stack Developer Intern at Rove Health and AI/ML Intern at Avalon Global Research."
+  fact="rove-health"
+>
+  <div class="container-page max-w-4xl">
+    <PageHeader first="Work" second="Experience" />
+    <ol class="mt-14 space-y-6">
+      {rendered.map(({ job, Content }) => (
+        <li data-reveal>
+          <article class="rounded-3xl border border-line bg-surface p-6 sm:p-8" aria-labelledby={`job-${job.id}`}>
+            <div class="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6">
+              <h2 id={`job-${job.id}`} class="text-2xl font-bold tracking-tight sm:text-3xl">
+                {job.data.company}
+                {job.data.companyNote && <span class="block text-base font-medium text-muted sm:text-lg">{job.data.companyNote}</span>}
+              </h2>
+              <p class="shrink-0 text-sm text-muted">
+                <time>{job.data.start}</time> – <time>{job.data.end}</time>
+              </p>
+            </div>
+            <p class="mt-2 font-semibold text-orange">{job.data.role} · <span class="font-normal text-muted">{job.data.location}</span></p>
+            {job.body?.trim() && <div class="mt-4"><Prose><Content /></Prose></div>}
+            <div class="mt-5"><BulletList items={job.data.highlights} /></div>
+            {job.data.projects.length > 0 && (
+              <p class="mt-6 flex flex-wrap gap-3">
+                {job.data.projects.map((slug) => (
+                  <a href={`/projects/${slug}`} class="inline-flex min-h-11 items-center gap-2 rounded-2xl border border-line px-4 text-sm font-semibold hover:border-ink">
+                    {projectTitle(slug)} case study <Icon name="arrow-right" size={16} />
+                  </a>
+                ))}
+              </p>
+            )}
+          </article>
+        </li>
+      ))}
+    </ol>
+  </div>
+</BaseLayout>

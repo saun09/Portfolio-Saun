@@ -3,14 +3,16 @@
 interface Props {
   first: string;
   second: string;
-  as?: 'h1' | 'h2';
+  level?: 1 | 2;
   id?: string;
   class?: string;
   reveal?: boolean; // set false for above-the-fold headings (keeps LCP fast)
 }
-const { first, second, as: Tag = 'h2', id, class: className = '', reveal = true } = Astro.props;
+const { first, second, level = 2, id, class: className = '', reveal = true } = Astro.props;
+const attrs = { id, class: ['display', className].filter(Boolean).join(' '), 'data-reveal': reveal ? '' : undefined };
 ---
-<Tag id={id} class:list={['display', className]} data-reveal={reveal ? '' : undefined}>
-  <span class="block">{first}</span>
-  <span class="second block">{second}</span>
-</Tag>
+{level === 1 ? (
+  <h1 {...attrs}><span class="block">{first}</span><span class="second block">{second}</span></h1>
+) : (
+  <h2 {...attrs}><span class="block">{first}</span><span class="second block">{second}</span></h2>
+)}

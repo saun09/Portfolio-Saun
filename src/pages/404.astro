@@ -1,0 +1,15 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import Icon from '../components/Icon.astro';
+---
+<BaseLayout title="Page not found" noindex>
+  <div class="container-page max-w-4xl">
+    <PageHeader first="Not" second="Found" intro="That page doesn’t exist. It may have moved." />
+    <p class="mt-8">
+      <a href="/" class="inline-flex min-h-12 items-center gap-2 rounded-2xl bg-lime px-5 font-semibold text-bg">
+        <Icon name="house" size={18} /> Back home
+      </a>
+    </p>
+  </div>
+</BaseLayout>

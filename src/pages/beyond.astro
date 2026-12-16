@@ -1,0 +1,99 @@
+---
+import { getCollection } from 'astro:content';
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import BulletList from '../components/BulletList.astro';
+import Icon from '../components/Icon.astro';
+
+const all = (await getCollection('beyond')).sort((a, b) => a.data.order - b.data.order);
+const by = (c: string) => all.filter((e) => e.data.category === c);
+const music = by('music');
+const awards = by('award');
+const leadership = by('leadership');
+const service = by('service');
+---
+<BaseLayout
+  title="Beyond code"
+  description="Saundarya Subramaniam beyond code: violin since 2010, a national scholarship, leadership roles and six years of music therapy volunteering."
+  fact="beyond-code"
+>
+  <div class="container-page max-w-4xl">
+    <PageHeader first="Beyond" second="Code" intro="I’ve played the violin since 2010, in Hindustani classical, a college band and an orchestra." />
+
+    <section aria-labelledby="music-h" class="mt-14">
+      <h2 id="music-h" class="sr-only">Music</h2>
+      {music.map((m) => (
+        <article class="rounded-3xl bg-orange p-6 text-bg sm:p-8" data-reveal>
+          <div class="flex items-center gap-3">
+            <Icon name="music" size={28} />
+            <h3 class="text-2xl font-bold uppercase tracking-tight">{m.data.title}</h3>
+          </div>
+          {m.data.role && <p class="mt-3 font-semibold leading-snug">{m.data.role}</p>}
+          {m.data.period && <p class="mt-1 text-sm font-medium">{m.data.period}</p>}
+          <ul class="mt-4 space-y-2">{m.data.highlights.map((h) => <li class="font-medium">{h}</li>)}</ul>
+        </article>
+      ))}
+    </section>
+
+    <section aria-labelledby="awards-h" class="mt-24">
+      <SectionHeading id="awards-h" first="Awards" second="& Honours" />
+      <ul class="mt-10 grid gap-4 sm:grid-cols-3">
+        {awards.map((a) => (
+          <li class="rounded-3xl border border-line bg-surface p-6" data-reveal>
+            <Icon name="award" size={26} class="text-lime" />
+            <h3 class="mt-4 font-semibold leading-snug">{a.data.title}</h3>
+            {a.data.role && <p class="mt-2 text-sm text-muted">{a.data.role}</p>}
+            {a.data.period && <p class="mt-1 text-sm text-faint">{a.data.period}</p>}
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section aria-labelledby="lead-h" class="mt-24">
+      <SectionHeading id="lead-h" first="Leadership" second="& Teams" />
+      <div class="mt-10 space-y-6">
+        {leadership.map((l) => (
+          <article class="overflow-hidden rounded-3xl border border-line bg-surface" data-reveal>
+            {l.data.photo && (
+              <Image
+                src={l.data.photo}
+                alt={l.data.photoAlt ?? ''}
+                widths={[480, 800, 1200]}
+                sizes="(min-width: 896px) 832px, calc(100vw - 2rem)"
+                class="aspect-[16/10] w-full object-cover sm:aspect-[16/8]"
+                loading="lazy"
+              />
+            )}
+            <div class="p-6 sm:p-8">
+              <div class="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6">
+                <h3 class="text-xl font-bold tracking-tight sm:text-2xl">{l.data.title}</h3>
+                {l.data.period && <p class="shrink-0 text-sm text-muted">{l.data.period}</p>}
+              </div>
+              {l.data.role && <p class="mt-1 font-semibold text-orange">{l.data.role}</p>}
+              <div class="mt-5"><BulletList items={l.data.highlights} /></div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section aria-labelledby="service-h" class="mt-24">
+      <SectionHeading id="service-h" first="Giving" second="Back" />
+      <div class="mt-10 space-y-6">
+        {service.map((s) => (
+          <article class="rounded-3xl bg-lime p-6 text-bg sm:p-8" data-reveal>
+            <div class="flex items-center gap-3">
+              <Icon name="heart-handshake" size={28} />
+              <h3 class="text-2xl font-bold tracking-tight">{s.data.title}</h3>
+            </div>
+            {s.data.role && <p class="mt-2 font-semibold">{s.data.role}</p>}
+            {s.data.period && <p class="mt-1 text-sm font-medium">{s.data.period}</p>}
+            <ul class="mt-4 space-y-2">{s.data.highlights.map((h) => <li class="font-medium">{h}</li>)}</ul>
+          </article>
+        ))}
+      </div>
+    </section>
+  </div>
+</BaseLayout>

@@ -1,0 +1,182 @@
+---
+/**
+ * Web version of the resume, mirroring the PDF.
+ * PRIVACY: no phone number and no postal code, by design.
+ * After editing, regenerate the PDF:  npm run build && npm run resume:pdf
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+import { site } from '../data/site';
+
+type Entry = { title: string; sub?: string; date: string; bullets: string[] };
+const sections: { heading: string; entries: Entry[] }[] = [
+  {
+    heading: 'Education',
+    entries: [
+      {
+        title: 'K J Somaiya School of Engineering, Somaiya Vidyavihar University, Mumbai, India',
+        sub: 'B.Tech in Computer Engineering, with Distinction (CGPA 9.57/10) · Honours in Software and Mobile Application Development (CGPA 10/10)',
+        date: 'Expected June 2027',
+        bullets: [],
+      },
+    ],
+  },
+  {
+    heading: 'Professional experience',
+    entries: [
+      {
+        title: 'Rove Health, Mumbai, India',
+        sub: 'Full-stack Developer Intern',
+        date: 'December 2025 – October 2026',
+        bullets: [
+          'Ran a live pilot with 100+ users and turned feedback into product features.',
+          'Built the AI behind the health assistant: it found relevant answers 28% more often than keyword search and cut running costs by 60%.',
+          'Led dataset design for reading hormone test strips, setting one labelling standard across six strip types.',
+          'Recruited and mentored 2 engineering interns to annotate the data.',
+        ],
+      },
+      {
+        title: 'AGR Knowledge Services Pvt Ltd (Avalon Global Research), Mumbai, India',
+        sub: 'AI/ML Intern',
+        date: 'May 2025 – July 2025',
+        bullets: [
+          'Collaborated with business analysts to develop Xelly, a data-processing tool that cleans and groups 30,000+ rows per run, reducing preparation time by 50%; validated outputs against manually checked samples and deployed it to 5 analysts.',
+          'Built an interactive analytics dashboard using Python, Prophet, and Plotly to visualize business trends and generate forecasts, enabling analysts to derive actionable insights from large datasets.',
+        ],
+      },
+    ],
+  },
+  {
+    heading: 'Projects & research experience',
+    entries: [
+      {
+        title: 'AI-THLETE-Health: Offline-First Edge AI for Standardized Youth Fitness Assessment',
+        date: 'February 2026 – April 2026',
+        bullets: [
+          'Co-authored a paper on offline AI for youth fitness and health-risk screening in rural, low-resource settings, keeping all video on-device for privacy; accepted at ICTEAH 2026, in press (Taylor & Francis proceedings). Designed the posture and sit-up validation module and evaluated deployment feasibility with 30 participants aged 18–25.',
+        ],
+      },
+      {
+        title: 'Procure-OS',
+        sub: 'AI voice agent for supply chains',
+        date: 'December 2025',
+        bullets: [
+          'Built a bilingual (English/Hindi) voice agent that calls suppliers using live order data and alerts teams to critical delays.',
+          'Won 1st Prize at the Mumbai edition of the ElevenLabs Worldwide Hackathon (30+ cities) plus two track prizes.',
+        ],
+      },
+    ],
+  },
+  {
+    heading: 'Publications',
+    entries: [
+      {
+        title: 'Transfer Learning for Agricultural Disease Recognition: Performance Evaluation of CNN Architectures',
+        date: 'July 2025 – February 2026',
+        bullets: [
+          'Authored a paper comparing four CNN models for plant disease recognition on 130,000+ images (best accuracy: 97.10%); published at ICIMMI 2025 (ACM) and selected for oral presentation.',
+        ],
+      },
+    ],
+  },
+  {
+    heading: 'Awards and interests',
+    entries: [
+      {
+        title: 'National Scholarship for violin',
+        sub: 'Centre for Cultural Resources and Training, Ministry of Culture, Govt. of India',
+        date: '2018–2024',
+        bullets: [],
+      },
+      {
+        title: '1st Prize, Sahashaleya Upakram',
+        sub: 'Mumbai Zone, secondary inter-school, 5 consecutive years; 4 Hindustani classical exams with distinction, Gandharva Mahavidyalaya',
+        date: '',
+        bullets: [],
+      },
+    ],
+  },
+  {
+    heading: 'Leadership, service and activities',
+    entries: [
+      {
+        title: 'Lead Violinist',
+        sub: 'Octavium (college band), Raikar Academy of Music (Hindustani), Colors of Violin (Orchestra)',
+        date: 'February 2010 – Present',
+        bullets: ['Led an 18-member college band, arranging 7+ pieces and directing rehearsals for 10+ performances at events.'],
+      },
+      {
+        title: 'Somaiya Machine Learning Research Association',
+        sub: 'Lead Research Associate',
+        date: 'August 2024 – June 2025',
+        bullets: [
+          'Taught 4+ workshops, including ML101, where 100+ first-year students built and deployed their own OCR systems.',
+          'Launched “ML Mondays” and “Factual Fridays”, Instagram ML lessons with 21k+ views from 540+ students in 9 months.',
+          'Organized 3 talks by tech professionals from multinational companies for 200+ students.',
+          'Researched AI for legal document analysis using LLMs and VLMs to improve legal literacy amongst individuals.',
+        ],
+      },
+      {
+        title: 'Orion Racing India',
+        sub: 'Electronics Engineer & Marketing Associate',
+        date: 'September 2023 – May 2024',
+        bullets: [
+          'Engineered battery-monitoring, pedal safety firmware and LiDAR mapping for the team’s Formula Student electric car; mentored 2 junior members in battery management.',
+          'Proposed a torque-knob design that cut pedal cost by 30%; helped take the car to Formula Bharat and Formula Student Austria.',
+          'Secured cash and in-kind sponsorships from 3 companies through written proposals, funding parts and services.',
+        ],
+      },
+      {
+        title: 'Music Therapy Volunteer',
+        sub: 'AnamPrem and elder-care facilities',
+        date: 'January 2017 – December 2022',
+        bullets: [
+          'Taught rhythm and instruments to 20+ visually impaired, hearing-impaired and autistic children weekly for 6 years; performed violin for cancer patients and elder-care facilities.',
+        ],
+      },
+    ],
+  },
+];
+---
+<BaseLayout title="Resume" description="Resume of Saundarya Subramaniam: B.Tech Computer Engineering (CGPA 9.57/10), AI and full-stack experience, research and leadership.">
+  <div class="container-page max-w-4xl">
+    <div class="no-print flex flex-wrap items-center justify-between gap-3 pt-10 sm:pt-14">
+      <a href="/contact" class="inline-flex min-h-11 items-center gap-2 text-sm font-medium text-muted hover:text-ink">
+        <Icon name="arrow-left" size={16} /> Contact
+      </a>
+      <a href={site.resumePdf} download class="inline-flex min-h-11 items-center gap-2 rounded-2xl bg-lime px-4 font-semibold text-bg">
+        <Icon name="download" size={18} /> Download PDF
+      </a>
+    </div>
+
+    <article class="resume mt-8 rounded-3xl border border-line bg-surface p-6 sm:p-10">
+      <header class="text-center">
+        <h1 class="text-3xl font-bold tracking-tight">{site.name}</h1>
+        <p class="mt-2 text-sm text-muted">
+          {site.location} · <a class="link-u" href={`mailto:${site.email}`}>{site.email}</a> ·
+          <a class="link-u" href={site.linkedin}>linkedin.com/in/saundarya-subramaniam</a> ·
+          <a class="link-u" href={site.github}>github.com/saun09</a>
+        </p>
+      </header>
+      {sections.map((s) => (
+        <section class="mt-8">
+          <h2 class="border-b border-line pb-1 text-sm font-bold uppercase tracking-[0.12em] text-orange">{s.heading}</h2>
+          {s.entries.map((e) => (
+            <div class="entry mt-4">
+              <div class="flex flex-col gap-0.5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6">
+                <h3 class="font-semibold leading-snug">{e.title}</h3>
+                {e.date && <p class="shrink-0 text-sm font-medium text-muted">{e.date}</p>}
+              </div>
+              {e.sub && <p class="text-sm italic text-muted">{e.sub}</p>}
+              {e.bullets.length > 0 && (
+                <ul class="mt-2 list-disc space-y-1 pl-5 text-sm leading-relaxed marker:text-faint">
+                  {e.bullets.map((b) => <li>{b}</li>)}
+                </ul>
+              )}
+            </div>
+          ))}
+        </section>
+      ))}
+    </article>
+  </div>
+</BaseLayout>

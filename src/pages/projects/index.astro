@@ -1,0 +1,27 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import ProjectRow from '../../components/ProjectRow.astro';
+
+const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+---
+<BaseLayout title="Projects" description="Projects by Saundarya Subramaniam: Rove Health, Procure-OS, AI-THLETE-Health and Xelly.">
+  <div class="container-page max-w-4xl">
+    <PageHeader first="Selected" second="Projects" intro="Each project has its own page with the problem, my role, the approach, the stack and the result." />
+    <ul class="mt-12 space-y-2">
+      {projects.map((p) => (
+        <ProjectRow
+          href={`/projects/${p.id}`}
+          title={p.data.title}
+          summary={p.data.summary}
+          meta={[p.data.period, p.data.context].filter(Boolean).join(' · ')}
+          icon={p.data.icon}
+          accent={p.data.accent}
+          image={p.data.thumbnail}
+          headingLevel="h2"
+        />
+      ))}
+    </ul>
+  </div>
+</BaseLayout>

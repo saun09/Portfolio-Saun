@@ -1,0 +1,10 @@
+---
+import Todo from './Todo.astro';
+interface Props { items: string[] }
+const items = Astro.props.items.filter((s) => s.trim() !== 'TODO');
+const hasTodo = Astro.props.items.some((s) => s.trim() === 'TODO');
+---
+<ul class="flex flex-wrap gap-2">
+  {items.map((s) => <li class="chip text-ink">{s}</li>)}
+  {hasTodo && <li><Todo note="complete the stack" /></li>}
+</ul>

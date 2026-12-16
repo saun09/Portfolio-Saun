@@ -1,0 +1,14 @@
+---
+import Text from './Text.astro';
+interface Props { items: string[]; marker?: 'orange' | 'lime' }
+const { items, marker = 'orange' } = Astro.props;
+const dot = marker === 'lime' ? 'bg-lime' : 'bg-orange';
+---
+<ul class="space-y-3">
+  {items.map((t) => (
+    <li class="flex gap-3 leading-relaxed">
+      <span aria-hidden="true" class:list={['mt-[0.6em] h-1.5 w-1.5 shrink-0 rounded-full', dot]}></span>
+      <span><Text text={t} /></span>
+    </li>
+  ))}
+</ul>

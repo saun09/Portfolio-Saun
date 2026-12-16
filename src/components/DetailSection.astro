@@ -1,0 +1,10 @@
+---
+/** Labelled block on detail pages: small label on the left (desktop), content on the right. */
+interface Props { label: string; id?: string }
+const { label, id } = Astro.props;
+const hid = id ?? `s-${label.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;
+---
+<section aria-labelledby={hid} class="grid gap-3 border-t border-line py-8 md:grid-cols-[11rem_1fr] md:gap-8" data-reveal>
+  <h2 id={hid} class="eyebrow pt-1">{label}</h2>
+  <div class="min-w-0"><slot /></div>
+</section>

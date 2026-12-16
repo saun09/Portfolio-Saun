@@ -1,148 +1,73 @@
 ---
 /**
- * The violin card on Beyond code, built from shapes rather than lines of text:
- * - a rotating round stamp ("LEAD VIOLINIST ✦ SINCE 2010 ✦")
- * - the role as a dark ribbon tag
- * - each ensemble as a concert ticket (notched sides, perforation line)
- * - the numbers as round bubbles
- * - then the polaroids
- * Entrance motion only with JS and no reduced-motion preference.
+ * The violin card on Beyond code.
+ * One grid: a text column on the left, photos on the right (one large, two small).
+ * Calm palette: near-black card, off-white text, orange as the single accent.
  */
 import type { CollectionEntry } from 'astro:content';
-import Icon from './Icon.astro';
-import Polaroids from './Polaroids.astro';
+import { Image } from 'astro:assets';
 
 interface Props { entry: CollectionEntry<'beyond'> }
 const d = Astro.props.entry.data;
-const role = d.role?.split(',')[0]?.trim() ?? 'Lead Violinist'; // "Lead Violinist"
-const stampText = `${role.toUpperCase()} ✦ SINCE ${d.since ?? ''} ✦ `;
-const ticketTone = ['bg-lime', 'bg-[#ff5fa2]', 'bg-[#22d3ee]'];
-const ticketTilt = ['-3deg', '2deg', '-1.5deg'];
+const [hero, ...rest] = d.photos;
+const small = rest.slice(0, 2);
 ---
-<article class="music relative overflow-hidden rounded-3xl bg-orange p-6 text-bg sm:p-8 xl:p-12" data-music>
-  <!-- Decorative staff lines -->
-  <svg aria-hidden="true" class="pointer-events-none absolute -right-10 bottom-10 h-40 w-[60%] opacity-15" viewBox="0 0 600 120" preserveAspectRatio="none" fill="none">
-    {[10, 35, 60, 85, 110].map((y) => <path d={`M0 ${y} C150 ${y - 18} 300 ${y + 18} 600 ${y}`} stroke="currentColor" stroke-width="3" />)}
-  </svg>
+<article class="rounded-3xl border border-line bg-surface p-6 sm:p-8 xl:p-12" aria-labelledby="music-title" data-reveal>
+  <div class="grid gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-14 xl:gap-20">
+    <!-- Text column -->
+    <div class="flex min-w-0 flex-col">
+      <p class="eyebrow text-orange">{d.title}</p>
+      <h3 id="music-title" class="mt-3 text-4xl font-extrabold leading-[1.05] tracking-tight text-ink sm:text-5xl">{d.role}</h3>
+      {d.period && <p class="mt-3 text-lg text-muted">{d.period}</p>}
 
-  <!-- Rotating stamp -->
-  {d.since && (
-    <div aria-hidden="true" class="stamp absolute right-5 top-5 hidden h-32 w-32 sm:block xl:right-10 xl:top-10 xl:h-40 xl:w-40">
-      <svg viewBox="0 0 200 200" class="stamp-ring h-full w-full">
-        <defs><path id="stamp-circle" d="M100,100 m-74,0 a74,74 0 1,1 148,0 a74,74 0 1,1 -148,0" /></defs>
-        <circle cx="100" cy="100" r="98" fill="#151312" />
-        <circle cx="100" cy="100" r="56" fill="none" stroke="#c6ff40" stroke-width="2" stroke-dasharray="4 6" />
-        <text fill="#c6ff40" font-size="19" font-weight="700" letter-spacing="3.2" font-family="Poppins, sans-serif">
-          <textPath href="#stamp-circle">{stampText}{stampText}</textPath>
-        </text>
-      </svg>
-      <span class="absolute inset-0 flex items-center justify-center text-lime"><Icon name="music" size={34} strokeWidth={2.25} /></span>
+      {d.ensembles.length > 0 && (
+        <ul class="mt-10 border-t border-line" aria-label="Ensembles">
+          {d.ensembles.map((e) => (
+            <li class="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 border-b border-line py-4">
+              <span class="text-lg font-semibold text-ink xl:text-xl">{e.name}</span>
+              <span class="text-base text-muted">{e.kind}</span>
+            </li>
+          ))}
+        </ul>
+      )}
+
+      {d.statsLine && (
+        <p class="mt-8 text-lg leading-relaxed text-ink">
+          {d.statsLine.split(' · ').map((part, i) => (
+            <>{i > 0 && <> <span aria-hidden="true" class="px-1 text-orange">·</span> </>}<span class="whitespace-nowrap">{part}</span></>
+          ))}
+        </p>
+      )}
     </div>
-  )}
 
-  <div class="relative">
-    <h3 class="flex items-center gap-3 text-2xl font-extrabold uppercase tracking-tight sm:text-3xl">
-      <Icon name="music" size={28} strokeWidth={2.5} /> {d.title}
-    </h3>
-    <p class="sr-only">{d.role}. {d.period}.</p>
-
-    <!-- Role ribbon -->
-    <p aria-hidden="true" class="ribbon mt-6 inline-flex items-center gap-3 bg-bg px-5 py-2.5 text-xl font-extrabold uppercase tracking-tight text-lime sm:text-2xl" data-pop style="--i:0">
-      {role}
-      <span class="text-sm font-semibold normal-case tracking-normal text-ink">{d.period?.replace('Feb ', 'since ').replace(' – Present', '')}</span>
-    </p>
-
-    <!-- Ensembles as tickets -->
-    {d.ensembles.length > 0 && (
-      <ul class="mt-8 grid gap-5 sm:grid-cols-3 sm:gap-4 xl:max-w-5xl xl:gap-6" aria-label="Ensembles">
-        {d.ensembles.map((e, i) => (
-          <li data-pop style={`--i:${i + 1}; --tilt:${ticketTilt[i % 3]}`}>
-            <div class:list={['ticket flex h-full items-stretch shadow-xl shadow-black/25', ticketTone[i % 3]]}>
-              <div class="flex flex-1 flex-col justify-center py-4 pl-7 pr-4">
-                <p class="text-[0.7rem] font-bold uppercase tracking-[0.16em]">{e.kind}</p>
-                <p class="mt-1 text-xl font-extrabold leading-tight tracking-tight xl:text-2xl">{e.name}</p>
-              </div>
-              <div class="perf flex w-14 shrink-0 items-center justify-center" aria-hidden="true">
-                <Icon name="music" size={22} strokeWidth={2.5} />
-              </div>
-            </div>
-          </li>
+    <!-- Photos -->
+    {hero && (
+      <div class="grid min-w-0 grid-cols-2 gap-3 sm:gap-4">
+        <figure class="col-span-2">
+          <Image
+            src={hero.src}
+            alt={hero.alt}
+            widths={[480, 720, 960]}
+            sizes="(min-width: 1024px) 55vw, calc(100vw - 3rem)"
+            loading="lazy"
+            class="aspect-[4/3] w-full rounded-2xl object-cover"
+            style={`object-position: ${hero.position}`}
+          />
+        </figure>
+        {small.map((p) => (
+          <figure>
+            <Image
+              src={p.src}
+              alt={p.alt}
+              widths={[300, 480, 720]}
+              sizes="(min-width: 1024px) 27vw, calc(50vw - 2rem)"
+              loading="lazy"
+              class="aspect-[4/3] w-full rounded-2xl object-cover"
+              style={`object-position: ${p.position}`}
+            />
+          </figure>
         ))}
-      </ul>
+      </div>
     )}
-
-    <!-- Numbers as bubbles -->
-    {d.stats.length > 0 && (
-      <ul class="mt-10 flex flex-wrap justify-center gap-4 sm:justify-start sm:gap-6">
-        {d.stats.map((s, i) => (
-          <li class="bubble flex h-36 w-36 flex-col items-center justify-center rounded-full bg-bg p-4 text-center text-ink shadow-xl shadow-black/25 xl:h-44 xl:w-44" data-pop style={`--i:${i + 4}`}>
-            <span class="text-4xl font-extrabold leading-none tracking-tight text-lime xl:text-5xl">{s.value}</span>
-            <span class="mt-2 text-xs font-medium leading-snug xl:text-sm">{s.label}</span>
-          </li>
-        ))}
-      </ul>
-    )}
-    {d.stats.length === 0 && d.highlights.length > 0 && (
-      <ul class="mt-4 space-y-2">{d.highlights.map((h) => <li class="font-medium">{h}</li>)}</ul>
-    )}
-
-    {d.polaroids.length > 0 && <div class="mt-6"><Polaroids photos={d.polaroids} /></div>}
   </div>
 </article>
-
-<style>
-  .ribbon {
-    clip-path: polygon(0 0, 100% 0, calc(100% - 14px) 50%, 100% 100%, 0 100%);
-    padding-right: 2.25rem;
-    transform: rotate(-2deg);
-    transform-origin: left center;
-  }
-  /* Concert ticket: notched sides + perforated stub */
-  .ticket {
-    border-radius: 14px;
-    transform: rotate(var(--tilt));
-    -webkit-mask:
-      radial-gradient(circle 11px at 0 50%, #0000 98%, #000) left / 51% 100% no-repeat,
-      radial-gradient(circle 11px at 100% 50%, #0000 98%, #000) right / 51% 100% no-repeat;
-    mask:
-      radial-gradient(circle 11px at 0 50%, #0000 98%, #000) left / 51% 100% no-repeat,
-      radial-gradient(circle 11px at 100% 50%, #0000 98%, #000) right / 51% 100% no-repeat;
-    transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
-  }
-  .ticket:hover { transform: rotate(0deg) translateY(-4px); }
-  .perf { border-left: 2px dashed rgb(21 19 18 / 0.45); }
-  .bubble { transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1); }
-  .bubble:hover { transform: scale(1.06) rotate(-4deg); }
-
-  @media (prefers-reduced-motion: no-preference) {
-    .stamp-ring { animation: spin 24s linear infinite; }
-    @keyframes spin { to { transform: rotate(360deg); } }
-    .stamp-ring { transform-origin: 50% 50%; }
-
-    :global(html.js) [data-music] [data-pop] {
-      opacity: 0;
-      translate: 0 -24px;
-      scale: 0.85;
-    }
-    :global(html.js) [data-music].is-in [data-pop] {
-      opacity: 1;
-      translate: 0 0;
-      scale: 1;
-      transition: opacity 0.4s ease, translate 0.7s cubic-bezier(0.34, 1.56, 0.64, 1), scale 0.7s cubic-bezier(0.34, 1.56, 0.64, 1);
-      transition-delay: calc(var(--i) * 120ms);
-    }
-  }
-</style>
-
-<script>
-  document.querySelectorAll<HTMLElement>('[data-music]').forEach((el) => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) {
-      el.classList.add('is-in');
-      return;
-    }
-    const io = new IntersectionObserver((entries) => {
-      if (entries.some((e) => e.isIntersecting)) { el.classList.add('is-in'); io.disconnect(); }
-    }, { threshold: 0.15 });
-    io.observe(el);
-  });
-</script>

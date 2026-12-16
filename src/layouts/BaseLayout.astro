@@ -5,6 +5,9 @@ import Footer from '../components/Footer.astro';
 import FunFact from '../components/FunFact.astro';
 import { site } from '../data/site';
 import { getFact, type FactId } from '../data/facts';
+import poppins400 from '@fontsource/poppins/files/poppins-latin-400-normal.woff2?url';
+import poppins600 from '@fontsource/poppins/files/poppins-latin-600-normal.woff2?url';
+import poppins800 from '@fontsource/poppins/files/poppins-latin-800-normal.woff2?url';
 
 interface Props {
   title?: string; // page title; the site name is appended
@@ -32,6 +35,10 @@ const fact = getFact(factId);
     <meta name="author" content={site.name} />
     <meta name="theme-color" content="#151312" />
     <meta name="color-scheme" content="dark" />
+
+    {[poppins400, poppins600, poppins800].map((href) => (
+      <link rel="preload" href={href} as="font" type="font/woff2" crossorigin />
+    ))}
 
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />

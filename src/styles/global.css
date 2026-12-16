@@ -15,8 +15,18 @@
   On orange/lime cards we use --color-bg for text (6.1:1 / 15.7:1).
   On the white profile card, accents use --color-orange-deep (#b8461c, 5.3:1 on white).
 */
+/* Metric-matched fallback so the swap to Poppins causes almost no layout shift. */
+@font-face {
+  font-family: 'Poppins Fallback';
+  src: local('Arial');
+  ascent-override: 93.62%;
+  descent-override: 31.21%;
+  line-gap-override: 8.92%;
+  size-adjust: 112.16%;
+}
+
 @theme {
-  --font-sans: 'Poppins', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'Poppins', 'Poppins Fallback', ui-sans-serif, system-ui, sans-serif;
   --color-bg: #151312;
   --color-surface: #1f1c1a;
   --color-surface-2: #2a2623;

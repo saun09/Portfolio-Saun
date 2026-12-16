@@ -36,9 +36,7 @@ const { fact } = Astro.props as Props;
         {fact.sources.map((s, i) => (
           <>
             {i > 0 && ', '}
-            <a href={s.url} class="link-u text-ink hover:text-lime" target="_blank" rel="noopener">
-              {s.label}<span class="sr-only"> (opens in a new tab)</span>
-            </a>
+            <a href={s.url} class="link-u inline-flex min-h-6 min-w-6 items-center justify-center text-ink hover:text-lime" target="_blank" rel="noopener">{s.label}<span class="sr-only"> (opens in a new tab)</span></a>
           </>
         ))}
       </p>
@@ -63,7 +61,7 @@ const { fact } = Astro.props as Props;
       right: 1.25rem;
       bottom: 1.25rem;
       z-index: 30;
-      width: min(26rem, calc(100vw - 2.5rem));
+      width: min(22rem, calc(100vw - 2.5rem));
       max-width: none;
       margin: 0;
       padding: 0;

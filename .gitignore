@@ -24,5 +24,3 @@ Thumbs.db
 /*.pdf
 /assets/private/
 
-# local screenshot helper
-public/__frame.html

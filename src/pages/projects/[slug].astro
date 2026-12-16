@@ -9,6 +9,8 @@ import Prose from '../../components/Prose.astro';
 import Text from '../../components/Text.astro';
 import Thumb from '../../components/Thumb.astro';
 import { Image } from 'astro:assets';
+import WorkFactStickers from '../../components/WorkFactStickers.astro';
+import { workFacts } from '../../data/facts';
 import Todo from '../../components/Todo.astro';
 import Icon from '../../components/Icon.astro';
 
@@ -20,6 +22,7 @@ interface Props { project: CollectionEntry<'projects'> }
 const { project } = Astro.props;
 const d = project.data;
 const { Content } = await render(project);
+const stickers = workFacts[project.id] ?? [];
 const research = d.research ? (await getCollection('research')).find((r) => r.id === d.research) : undefined;
 const links = [...d.links, ...(research ? [{ label: `Read about the paper`, url: `/research/${research.id}` }] : [])];
 ---
@@ -40,18 +43,22 @@ const links = [...d.links, ...(research ? [{ label: `Read about the paper`, url:
     </header>
 
     {d.cover && (
-      <figure class="mt-10" style={`max-width: ${d.cover.width}px`}>
-        <Image
-          src={d.cover}
-          alt={d.coverAlt ?? ''}
-          widths={[640, 960, 1280, 1600, 1920]}
-          sizes="(min-width: 1536px) 1440px, calc(100vw - 2rem)"
-          loading="eager"
-          fetchpriority="high"
-          class="w-full rounded-3xl bg-paper ring-1 ring-line"
-        />
-      </figure>
+      <div class="relative mt-10" style={`max-width: ${d.cover.width}px`}>
+        <figure>
+          <Image
+            src={d.cover}
+            alt={d.coverAlt ?? ''}
+            widths={[640, 960, 1280, 1600, 1920]}
+            sizes="(min-width: 1536px) 1440px, calc(100vw - 2rem)"
+            loading="eager"
+            fetchpriority="high"
+            class="w-full rounded-3xl bg-paper ring-1 ring-line"
+          />
+        </figure>
+        {stickers.length > 0 && <WorkFactStickers facts={stickers} project={d.title} overlay />}
+      </div>
     )}
+    {!d.cover && stickers.length > 0 && <WorkFactStickers facts={stickers} project={d.title} />}
 
     <div class="mt-12 grid gap-x-16 lg:grid-cols-[minmax(0,1fr)_minmax(18rem,24rem)] xl:gap-x-24">
       <div class="min-w-0 max-w-4xl">

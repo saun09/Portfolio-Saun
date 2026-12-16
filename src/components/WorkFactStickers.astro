@@ -1,0 +1,104 @@
+---
+/**
+ * "Did you know?" stickers about my work on a project.
+ *
+ * Layout
+ * - Below 1280px: a 2-column grid under the cover image (never covers content).
+ * - 1280px and up, when `overlay` is set: the stickers pop out around the edges
+ *   of the cover screenshot (the parent must be `position: relative`).
+ *
+ * Motion (only with JS and no reduced-motion preference)
+ * - Spring "pop" in, staggered, when the stickers scroll into view.
+ * - A slow, desynchronised bob afterwards; hover straightens a sticker.
+ */
+import Icon from './Icon.astro';
+import type { WorkFact } from '../data/facts';
+
+interface Props { facts: WorkFact[]; project: string; overlay?: boolean }
+const { facts, project, overlay = false } = Astro.props;
+
+const tone = {
+  lime: 'bg-lime text-bg',
+  violet: 'bg-[#7c3aed] text-white',
+  cyan: 'bg-[#22d3ee] text-bg',
+  pink: 'bg-[#ff5fa2] text-bg',
+} as const;
+const tilt = ['6deg', '-5deg', '4deg', '-3deg'];
+---
+<aside
+  aria-label={`Did you know? Facts about my work on ${project}`}
+  class:list={['stickers', overlay && 'stickers--overlay']}
+  data-stickers
+>
+  <ul class="grid grid-cols-1 gap-5 min-[480px]:grid-cols-2 lg:grid-cols-4">
+    {facts.slice(0, 4).map((f, i) => (
+      <li class="sticker-slot" style={`--i:${i}; --tilt:${tilt[i % tilt.length]}`}>
+        <div class:list={['sticker rounded-[1.75rem] p-5 shadow-2xl shadow-black/50', tone[f.tone]]}>
+          <p class="flex items-center gap-1.5 text-[0.7rem] font-bold uppercase tracking-[0.16em]">
+            <Icon name="sparkles" size={14} strokeWidth={2.5} /> Did you know?
+          </p>
+          <p class="mt-2 text-5xl font-extrabold leading-none tracking-tight">{f.value}</p>
+          <p class="mt-2 text-[0.95rem] font-medium leading-snug">{f.text}</p>
+        </div>
+      </li>
+    ))}
+  </ul>
+</aside>
+
+<style>
+  .stickers { margin-top: 2.5rem; }
+  .sticker { transform: rotate(calc(var(--tilt) * 0.4)); transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1); }
+  .sticker:hover { transform: rotate(0deg) scale(1.04); }
+
+  /* Wide screens: stickers pop out around the cover image. */
+  @media (min-width: 1280px) {
+    .stickers--overlay { position: absolute; inset: 0; margin: 0; pointer-events: none; }
+    .stickers--overlay ul { display: block; height: 100%; }
+    .stickers--overlay .sticker-slot { position: absolute; width: 15.5rem; pointer-events: auto; }
+    .stickers--overlay .sticker { transform: rotate(var(--tilt)); }
+    .stickers--overlay .sticker:hover { transform: rotate(0deg) scale(1.05); }
+    .stickers--overlay .sticker-slot:nth-child(1) { top: -2.25rem; right: 6%; }
+    .stickers--overlay .sticker-slot:nth-child(2) { top: 38%; left: -2.5rem; }
+    .stickers--overlay .sticker-slot:nth-child(3) { bottom: -3rem; left: 30%; }
+    .stickers--overlay .sticker-slot:nth-child(4) { bottom: 14%; right: -2.5rem; }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    /* Pop in (hidden only once JS is running, so no-JS visitors always see them). */
+    :global(html.js) [data-stickers] .sticker-slot {
+      opacity: 0;
+      transform: scale(0.4) translateY(30px) rotate(-12deg);
+    }
+    :global(html.js) [data-stickers].is-in .sticker-slot {
+      opacity: 1;
+      transform: none;
+      transition: opacity 0.4s ease, transform 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+      transition-delay: calc(var(--i) * 140ms + 150ms);
+    }
+    /* Gentle, desynchronised bob once they have landed. */
+    :global(html.js) [data-stickers].is-settled .sticker-slot {
+      animation: bob 4.5s ease-in-out infinite;
+      animation-delay: calc(var(--i) * -1.1s);
+    }
+    @keyframes bob {
+      0%, 100% { translate: 0 0; }
+      50% { translate: 0 -7px; }
+    }
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-stickers]').forEach((el) => {
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduced || !('IntersectionObserver' in window)) { el.classList.add('is-in'); return; }
+    const io = new IntersectionObserver((entries) => {
+      if (!entries.some((e) => e.isIntersecting)) return;
+      el.classList.add('is-in');
+      io.disconnect();
+      // Start the idle bob after the last sticker has landed.
+      const n = el.querySelectorAll('.sticker-slot').length;
+      setTimeout(() => el.classList.add('is-settled'), 150 + n * 140 + 900);
+    }, { threshold: 0.25 });
+    io.observe(el);
+  });
+</script>

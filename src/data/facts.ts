@@ -61,3 +61,24 @@ export const factIds = facts.map((f) => f.id) as [FactId, ...FactId[]];
 export function getFact(id: FactId | undefined): Fact | undefined {
   return id ? facts.find((f) => f.id === id) : undefined;
 }
+
+/**
+ * "Did you know?" stickers about my own work, shown on project pages.
+ * Keyed by project slug (the file name in src/content/projects).
+ * `value` is the big number; `text` finishes the sentence. Facts only.
+ */
+export type StickerTone = 'lime' | 'violet' | 'cyan' | 'pink';
+export interface WorkFact {
+  value: string;
+  text: string;
+  tone: StickerTone;
+}
+
+export const workFacts: Record<string, WorkFact[]> = {
+  'rove-health': [
+    { value: '28%', text: 'more relevant answers than plain keyword search, from the health assistant I built.', tone: 'lime' },
+    { value: '60%', text: 'cut from the health assistant’s running costs.', tone: 'violet' },
+    { value: '6', text: 'hormone test-strip types, all covered by one labelling standard I set.', tone: 'cyan' },
+    { value: '100+', text: 'people used the app in a live pilot, and their feedback became features.', tone: 'pink' },
+  ],
+};

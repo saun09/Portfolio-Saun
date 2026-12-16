@@ -1,0 +1,127 @@
+---
+/**
+ * A small wall of polaroid photos.
+ * - Each one: white frame with a deeper bottom edge, handwritten caption,
+ *   a strip of washi tape and its own tilt.
+ * - Motion (JS on, no reduced-motion preference): they drop in one by one and
+ *   the photo "develops" from washed-out to full colour, like an instant photo.
+ *   Hover lifts, straightens and brings a polaroid to the front.
+ * - Reduced motion or no JS: shown tilted, fully developed, no movement.
+ */
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import '@fontsource/caveat/latin-600.css';
+
+interface Photo { src: ImageMetadata; alt: string; caption: string; position: string }
+interface Props { photos: Photo[] }
+const { photos } = Astro.props;
+
+const tilt = ['-6deg', '4deg', '-2.5deg', '5deg'];
+const tape = ['tape-lime', 'tape-pink', 'tape-cyan', 'tape-lime'];
+---
+<ul class="polaroids mt-8 flex flex-wrap justify-center gap-6 sm:gap-0 sm:px-4" data-polaroids>
+  {photos.map((p, i) => (
+    <li class="polaroid-slot" style={`--i:${i}; --tilt:${tilt[i % tilt.length]}`}>
+      <figure class="polaroid">
+        <span aria-hidden="true" class:list={['tape', tape[i % tape.length]]}></span>
+        <div class="photo">
+          <Image
+            src={p.src}
+            alt={p.alt}
+            widths={[300, 450, 600]}
+            sizes="(min-width: 640px) 260px, 72vw"
+            loading="lazy"
+            class="h-full w-full object-cover"
+            style={`object-position: ${p.position}`}
+          />
+        </div>
+        <figcaption>{p.caption}</figcaption>
+      </figure>
+    </li>
+  ))}
+</ul>
+
+<style>
+  .polaroid-slot { width: min(72vw, 16.25rem); }
+  @media (min-width: 640px) {
+    /* Overlap slightly, like photos scattered on a table. */
+    .polaroid-slot + .polaroid-slot { margin-left: -1.25rem; }
+    .polaroid-slot:nth-child(even) { margin-top: 1.5rem; }
+  }
+
+  .polaroid {
+    position: relative;
+    background: #fbfaf7;
+    padding: 0.8rem 0.8rem 0;
+    border-radius: 4px;
+    box-shadow: 0 1px 2px rgb(0 0 0 / 0.15), 0 18px 30px -12px rgb(0 0 0 / 0.55);
+    transform: rotate(var(--tilt));
+    transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.45s ease;
+  }
+  .polaroid-slot:hover { position: relative; z-index: 2; }
+  .polaroid-slot:hover .polaroid {
+    transform: rotate(0deg) translateY(-10px) scale(1.04);
+    box-shadow: 0 2px 4px rgb(0 0 0 / 0.15), 0 30px 45px -15px rgb(0 0 0 / 0.6);
+  }
+  .photo { aspect-ratio: 1 / 1; overflow: hidden; background: #1b1918; }
+  figcaption {
+    font-family: 'Caveat', 'Segoe Print', cursive;
+    font-weight: 600;
+    font-size: 1.45rem;
+    line-height: 1.1;
+    color: #2a2522;
+    text-align: center;
+    padding: 0.7rem 0.25rem 1.1rem;
+  }
+
+  /* Washi tape */
+  .tape {
+    position: absolute;
+    top: -0.75rem;
+    left: 50%;
+    width: 5.5rem;
+    height: 1.6rem;
+    transform: translateX(-50%) rotate(calc(var(--tilt) * -1.5));
+    opacity: 0.85;
+    border-radius: 2px;
+    box-shadow: 0 1px 2px rgb(0 0 0 / 0.15);
+    background-image: repeating-linear-gradient(45deg, rgb(255 255 255 / 0.25) 0 6px, transparent 6px 12px);
+  }
+  .tape-lime { background-color: #c6ff40; }
+  .tape-pink { background-color: #ff5fa2; }
+  .tape-cyan { background-color: #22d3ee; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    :global(html.js) [data-polaroids] .polaroid-slot {
+      opacity: 0;
+      transform: translateY(-40px) rotate(-14deg) scale(0.92);
+    }
+    :global(html.js) [data-polaroids] .photo img {
+      filter: brightness(1.9) saturate(0) contrast(0.55) blur(1.5px);
+    }
+    :global(html.js) [data-polaroids].is-in .polaroid-slot {
+      opacity: 1;
+      transform: none;
+      transition: opacity 0.45s ease, transform 0.9s cubic-bezier(0.34, 1.4, 0.64, 1);
+      transition-delay: calc(var(--i) * 220ms);
+    }
+    :global(html.js) [data-polaroids].is-in .photo img {
+      filter: none;
+      transition: filter 2.2s ease-out;
+      transition-delay: calc(var(--i) * 220ms + 450ms);
+    }
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-polaroids]').forEach((el) => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) {
+      el.classList.add('is-in');
+      return;
+    }
+    const io = new IntersectionObserver((entries) => {
+      if (entries.some((e) => e.isIntersecting)) { el.classList.add('is-in'); io.disconnect(); }
+    }, { threshold: 0.3 });
+    io.observe(el);
+  });
+</script>

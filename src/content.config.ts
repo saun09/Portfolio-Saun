@@ -106,6 +106,10 @@ const beyond = defineCollection({
       highlights: z.array(z.string()).default([]),
       photo: image().optional(),
       photoAlt: z.string().optional(),
+      // Polaroid-style photos (shown in the card). `position` is the CSS object-position of the crop.
+      polaroids: z
+        .array(z.object({ src: image(), alt: z.string(), caption: z.string(), position: z.string().default('center') }))
+        .default([]),
       order: z.number(),
     }),
 });

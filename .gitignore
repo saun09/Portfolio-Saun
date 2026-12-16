@@ -23,3 +23,6 @@ Thumbs.db
 /Resume*.pdf
 /*.pdf
 /assets/private/
+
+# local screenshot helper
+public/__frame.html

@@ -49,6 +49,7 @@ const projects = defineCollection({
     z.object({
       title: z.string(),
       summary: z.string(), // one line, used in lists
+      story: z.array(z.string()).default([]), // paragraphs shown on /projects; falls back to summary
       period: z.string(),
       context: z.string().optional(), // e.g. "Rove Health internship", "Hackathon"
       problem: z.string(),

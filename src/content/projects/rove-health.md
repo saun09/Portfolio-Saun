@@ -1,6 +1,9 @@
 ---
 title: Rove Health
 summary: Women’s health app with cycle prediction, an AI health assistant and hormone test-strip reading.
+story:
+  - "I was a full-stack developer intern at Rove Health from December 2025 to October 2026. Rove is a period-tracking app where women can also ask health questions, and I built the AI that answers them. It finds a relevant answer 28% more often than keyword search, and I cut its running costs by 60%."
+  - "I also built the part that reads at-home hormone test strips. There are six types of strip, so I wrote one labelling standard to cover them all, then recruited and mentored two engineering interns to do the annotation."
 period: Dec 2025 – Oct 2026
 context: Full-stack Developer Intern, Rove Health
 problem: Rove Health is a menstrual tracking app with cycle prediction and a chatbot where women can ask health questions. It also reads at-home hormone test strips, so a woman can pee on a stick and see her hormone levels.

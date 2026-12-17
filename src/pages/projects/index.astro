@@ -1,28 +1,87 @@
 ---
 import { getCollection } from 'astro:content';
+import { Image } from 'astro:assets';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHeader from '../../components/PageHeader.astro';
-import ProjectRow from '../../components/ProjectRow.astro';
+import ProjectStory from '../../components/ProjectStory.astro';
+import roveLanding from '../../assets/projects/rove-health/landing.png';
+import hackathonStage from '../../assets/projects/procure-os/hackathon-stage.jpg';
+import riskProfile from '../../assets/projects/finance-app/risk-profile-screen.png';
+import mergeSuggestions from '../../assets/projects/xelly/merge-suggestions.png';
 
+// Each project is laid out around the picture it has, so the pictures live here.
+// A project without a case below is shown as text only. Words come from `story` in its Markdown file.
 const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
 ---
-<BaseLayout title="Projects" description="Projects by Saundarya Subramaniam: Rove Health, Procure-OS, AI-THLETE-Health and Xelly.">
+<BaseLayout title="Projects" description="Projects by Saundarya Subramaniam: Rove Health, Procure-OS, a personal finance planning app, AI-THLETE-Health and Xelly.">
   <div class="container-page">
-    <PageHeader first="Selected" second="Projects" intro="Each project has its own page with the problem, my role, the approach, the stack and the result." />
-    <ul class="mt-12 grid gap-2 lg:grid-cols-2 lg:gap-x-8 lg:gap-y-4">
-      {projects.map((p) => (
-        <ProjectRow
-          href={`/projects/${p.id}`}
-          title={p.data.title}
-          summary={p.data.summary}
-          meta={[p.data.period, p.data.context].filter(Boolean).join(' · ')}
-          icon={p.data.icon}
-          accent={p.data.accent}
-          image={p.data.thumbnail}
-              imagePosition={p.data.thumbnailPosition}
-          headingLevel="h2"
-        />
-      ))}
-    </ul>
+    <PageHeader first="Things" second="I’ve built" intro="Some of this was internship work, one was for a hackathon, and the rest came out of college and research. Where I worked with other people, I’ve said which part was mine." />
+
+    <div class="mt-16 space-y-28 sm:mt-20 lg:space-y-40">
+      {projects.map((p) => {
+        switch (p.id) {
+          case 'rove-health':
+            return (
+              <article data-reveal>
+                <Image
+                  src={roveLanding}
+                  alt="Rove’s website, with the headline “Your cycle is more than your period.” beside a phone showing the cycle calendar."
+                  widths={[640, 960, 1280, 1900]}
+                  sizes="(min-width: 1536px) 1600px, 100vw"
+                  loading="eager"
+                  class="w-full rounded-lg sm:aspect-[21/10] sm:object-cover"
+                />
+                <ProjectStory project={p} split class="mt-10 lg:mt-14" />
+              </article>
+            );
+          case 'procure-os':
+            return (
+              <article class="grid items-end gap-x-12 gap-y-10 lg:grid-cols-[minmax(0,6fr)_minmax(0,6fr)] xl:gap-x-20" data-reveal>
+                <ProjectStory project={p} />
+                <figure class="max-lg:order-first">
+                  <Image
+                    src={hackathonStage}
+                    alt="The Procure-OS team and the event hosts standing on stage in front of the ElevenLabs Worldwide Hackathon screen."
+                    widths={[640, 960, 1224]}
+                    sizes="(min-width: 1024px) 50vw, 100vw"
+                    class="w-full rounded-lg"
+                  />
+                  <figcaption class="mt-3 text-base text-muted">On stage in Mumbai with the event hosts.</figcaption>
+                </figure>
+              </article>
+            );
+          case 'finance-app':
+            return (
+              <article class="grid items-center gap-x-12 gap-y-10 md:grid-cols-[minmax(0,4fr)_minmax(0,7fr)] lg:pl-[8%] xl:gap-x-24" data-reveal>
+                <Image
+                  src={riskProfile}
+                  alt="The app’s risk profile screen. Recommended starting tier 2 of 5, from a stated preference of tier 4 and a capacity limit of tier 2."
+                  width={481}
+                  class="aspect-[481/640] w-full max-w-sm rounded-lg object-cover object-[50%_12%] ring-1 ring-line"
+                />
+                <ProjectStory project={p} />
+              </article>
+            );
+          case 'xelly':
+            return (
+              <article data-reveal>
+                <ProjectStory project={p} split />
+                <figure class="mt-10 lg:mt-14">
+                  {/* On phones only the left half shows: the two names being compared. */}
+                  <Image
+                    src={mergeSuggestions}
+                    alt="Two suggested merges in Xelly. “calcined petroleum coke” and “calcined petroleum coke in bulk” are an 87% match; two spellings of a Carbolux product are a 100% match. Each has an Accept button."
+                    width={1250}
+                    class="h-28 w-full rounded-lg bg-paper object-cover object-left sm:h-auto"
+                  />
+                  <figcaption class="mt-3 text-base text-muted">Two merges Xelly suggested, waiting for someone to accept them.</figcaption>
+                </figure>
+              </article>
+            );
+          default:
+            return <article data-reveal><ProjectStory project={p} split /></article>;
+        }
+      })}
+    </div>
   </div>
 </BaseLayout>

@@ -1,6 +1,9 @@
 ---
 title: Xelly
 summary: Full-stack app that cleans, clusters, analyses and forecasts messy trade data from Excel or CSV.
+story:
+  - "Analysts at AGR Knowledge Services (Avalon Global Research) work from Excel files full of typos, where the same product turns up under several names. Xelly finds the near-duplicates and suggests merges, and the analyst accepts or ignores each one. Merge blindly and hydrochloric acid 10% and 20% become the same product."
+  - "I built all of it on my own during my internship there, from May to July 2025, with Divesh Khemani as my supervisor. It cleans 30,000+ rows in a run, forecasts quantity and price, and cut data preparation time in half for the five analysts I deployed it to."
 period: May 2025 – Jul 2025
 context: Internship project at AGR Knowledge Services (Avalon Global Research), built on my own. Supervisor, Divesh Khemani
 problem: Analysts at AGR work with trade and chemical data in Excel files full of typos, inconsistent names and mixed units. Cleaning and grouping them by hand is slow and error-prone, and Excel is limited for deeper analysis and forecasting.

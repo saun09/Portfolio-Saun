@@ -1,0 +1,30 @@
+---
+/** Title and paragraphs for one project on /projects. The page decides where it sits and what is beside it. */
+import type { CollectionEntry } from 'astro:content';
+interface Props {
+  project: CollectionEntry<'projects'>;
+  /** Puts the title in its own column beside the text. */
+  split?: boolean;
+  class?: string;
+}
+const { project, split = false, class: className } = Astro.props;
+const d = project.data;
+const paragraphs = d.story.length ? d.story : [d.summary];
+const external = d.links.find((l) => /^https?:/.test(l.url));
+---
+<div class:list={[split && 'grid gap-x-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] xl:gap-x-20', className]}>
+  <h2 class="text-balance text-4xl font-bold leading-[1.05] tracking-tight sm:text-5xl xl:text-6xl">
+    <a href={`/projects/${project.id}`} class="underline decoration-line decoration-2 underline-offset-[0.16em] transition-colors hover:decoration-orange">{d.title}</a>
+  </h2>
+  <div class:list={['max-w-3xl space-y-5 text-lg leading-relaxed text-[#ebe7e3] xl:text-xl xl:leading-relaxed', split ? 'mt-6 lg:mt-1' : 'mt-6']}>
+    {paragraphs.map((text) => <p>{text}</p>)}
+    {(external || d.research) && (
+      <p class="flex flex-wrap gap-x-8 gap-y-2 text-muted">
+        {external && (
+          <a href={external.url} target="_blank" rel="noopener" class="link-u hover:text-ink">{external.label}<span class="sr-only"> of {d.title} (opens in a new tab)</span></a>
+        )}
+        {d.research && <a href={`/research/${d.research}`} class="link-u hover:text-ink">The paper<span class="sr-only"> behind {d.title}</span></a>}
+      </p>
+    )}
+  </div>
+</div>

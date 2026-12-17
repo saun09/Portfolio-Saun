@@ -1,6 +1,9 @@
 ---
 title: AI-THLETE-Health
 summary: Offline-first edge AI for youth fitness and health-risk screening, with all video kept on-device.
+story:
+  - "This one screens young people’s fitness and health risks in rural places where you can’t count on a connection. It works fully offline, and the video never leaves the device."
+  - "I designed the module that checks posture and sit-ups, and evaluated whether the system was feasible to deploy with 30 participants aged 18 to 25. We worked on it from February to April 2026, and the paper I co-authored is in press for ICTEAH 2026."
 period: Feb 2026 – Apr 2026
 context: Research project, co-authored paper
 problem: Youth fitness and health-risk screening in rural, low-resource settings, where connectivity is limited and video of participants should stay private.

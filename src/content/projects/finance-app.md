@@ -1,6 +1,9 @@
 ---
 title: Personal Finance Planning App
 summary: A finance app for India that caps your risk tier at what your finances can actually support, and explains why.
+story:
+  - "Most risk questionnaires ask how much risk you want to take. This app also works out how much you can afford to lose, and goes with whichever is lower. The person on this screen said Tier 4, but their finances only support Tier 2, so the app starts them there and shows what would raise it."
+  - "It’s my final-year project with Shalini Majumdar and Shantanu Nadar, guided by Prof. Kaustubh Kulkarni. I built the risk profile workflow and made the survey behind it, which was informed by conversations with financial advisors."
 period: Final-year project
 context: With Shalini Majumdar and Shantanu Nadar, guided by Prof. Kaustubh Kulkarni
 problem: Most risk questionnaires ask how much risk you want to take, not how much you can afford to lose. This app keeps the two apart.

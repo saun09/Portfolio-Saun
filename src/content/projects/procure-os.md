@@ -1,6 +1,9 @@
 ---
 title: Procure-OS
 summary: A Hinglish voice agent that calls suppliers about live orders, logs their answers and escalates real delays.
+story:
+  - "If you buy steel or cement for a construction site, a lot of your day goes into ringing suppliers to ask where it is. Procure-OS makes that call for you in Hinglish and asks why an order is late. A delay caused by rain gets logged, while a truck breakdown sends someone an email."
+  - "I designed the voice agent’s prompts and built the n8n workflows behind it. Romil Lodaya, Minav Karia, Rahil Kothari and I won first prize with it at the Mumbai edition of the ElevenLabs Worldwide Hackathon in December 2025."
 period: Dec 2025
 context: ElevenLabs Worldwide Hackathon, Mumbai. Built with Romil Lodaya, Minav Karia and Rahil Kothari
 problem: Procurement teams in construction and manufacturing spend a lot of time calling suppliers to ask where an order is. Procure-OS makes that call for them.
